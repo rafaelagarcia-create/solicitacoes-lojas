@@ -1,3 +1,5 @@
+painel_analista.html
+100%
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="salvia">
 <head>
@@ -136,13 +138,14 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); font
 .topbar-date { font-family: var(--mono); font-size: 11px; color: var(--text-2); background: var(--surface2); border: 1px solid var(--border-soft); padding: 5px 10px; border-radius: 100px; }
 .page { display: none; padding: 1.75rem 2rem 2.5rem; flex: 1; max-width: 1360px; width: 100%; margin: 0 auto; }
 .page.active { display: block; }
-.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 1.75rem; }
+.kpi-section-label { font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); margin-bottom: 0.6rem; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 1.25rem; }
 .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; position: relative; overflow: hidden; box-shadow: var(--shadow-sm); }
 .metric-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
 .metric-card.blue::before  { background: linear-gradient(90deg, #2b7a57, #4ea87d); }
 .metric-card.green::before { background: linear-gradient(90deg, #1f8a5b, #34d399); }
 .metric-card.amber::before { background: linear-gradient(90deg, #d97706, #e2aa45); }
-.metric-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem; }
+.metric-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem; font-weight: 700; }
 .metric-icon.blue  { background: var(--accent-soft); color: var(--accent); }
 .metric-icon.green { background: var(--green-dim); color: var(--green); }
 .metric-icon.amber { background: var(--amber-dim); color: var(--amber); }
@@ -152,6 +155,35 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); font
 .metric-value.amber { color: var(--amber); }
 .metric-label { font-size: 13px; color: var(--text); font-weight: 600; }
 .metric-sub { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+
+/* 2ª LINHA DE KPIs POR FLUXO */
+.fluxo-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+.fluxo-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 0.95rem 1.05rem; position: relative; overflow: hidden; cursor: pointer;
+  box-shadow: var(--shadow-sm); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.fluxo-card:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+.fluxo-card.active-filter { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.fluxo-card::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; }
+.fluxo-card.prov::before { background: var(--purple); }
+.fluxo-card.emb::before  { background: var(--accent); }
+.fluxo-card.av::before   { background: var(--amber); }
+.fluxo-card.fl::before   { background: var(--red); }
+.fluxo-card.rp::before   { background: var(--info); }
+.fluxo-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.fluxo-title { font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); }
+.fluxo-dot { width: 8px; height: 8px; border-radius: 50%; }
+.fluxo-val { font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1.05; margin-bottom: 6px; }
+.fluxo-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-2); }
+.fluxo-pill { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 100px; }
+.fluxo-pill.prov { background: var(--purple-dim); color: var(--purple); }
+.fluxo-pill.emb  { background: var(--accent-soft); color: var(--accent); }
+.fluxo-pill.av   { background: var(--amber-dim); color: var(--amber); }
+.fluxo-pill.fl   { background: var(--red-dim); color: var(--red); }
+.fluxo-pill.rp   { background: var(--info-dim); color: var(--info); }
+.fluxo-pill.zero { background: var(--surface2); color: var(--text-3); }
+
 .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 1.15rem; flex-wrap: wrap; }
 .toolbar-left { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
 select, input[type=text] { font-family: var(--font); font-size: 13px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--text); outline: none; }
@@ -221,8 +253,6 @@ tbody tr:hover td { background: var(--card-hover); }
 .bar-label { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; color: var(--text-2); }
 .bar-track { height: 7px; background: var(--surface3); border-radius: 100px; overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 100px; }
-.spinner { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.6s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
 .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 11px 18px; border-radius: var(--radius); font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: all 0.25s; z-index: 999; pointer-events: none; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow); }
 .toast.show { opacity: 1; transform: translateY(0); }
 .toast-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; }
@@ -253,7 +283,6 @@ tbody tr:hover td { background: var(--card-hover); }
 .upload-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem; }
 .upload-item { display: flex; align-items: center; gap: 12px; background: var(--surface2); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 9px 14px; font-size: 13px; }
 .upload-item-name { flex: 1; font-weight: 600; }
-.upload-item-loja { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; }
 .upload-item-remove { background: none; border: none; cursor: pointer; color: var(--text-3); font-size: 16px; }
 .chart-bar-row { margin-bottom: 13px; }
 .chart-bar-header { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
@@ -264,7 +293,8 @@ tbody tr:hover td { background: var(--card-hover); }
 .total-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--surface2); border-radius: var(--radius); font-size: 12.5px; border: 1px solid var(--border-soft); }
 .total-row-val { font-family: var(--mono); font-weight: 700; }
 .total-row-val.blue { color: var(--accent); } .total-row-val.green { color: var(--green); } .total-row-val.amber { color: var(--amber); }
-@media (max-width: 960px) { .sidebar { width: 210px; } .main { margin-left: 210px; } .metrics, .emb-metrics, .resumo-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .fluxo-kpis { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 960px) { .sidebar { width: 210px; } .main { margin-left: 210px; } .metrics, .emb-metrics, .resumo-grid, .fluxo-kpis { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .sidebar { position: static; width: 100%; } .layout { flex-direction: column; } .main { margin-left: 0; } }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -318,15 +348,16 @@ tbody tr:hover td { background: var(--card-hover); }
   </div>
 
   <div class="page active" id="page-solicitacoes">
+    <div class="kpi-section-label">Visão geral</div>
     <div class="metrics">
       <div class="metric-card blue">
-        <div class="metric-icon blue">📊</div>
+        <div class="metric-icon blue">#</div>
         <div class="metric-value blue" id="m-total">—</div>
         <div class="metric-label">Total de solicitações</div>
         <div class="metric-sub">todas as lojas</div>
       </div>
       <div class="metric-card amber">
-        <div class="metric-icon amber">⏳</div>
+        <div class="metric-icon amber">!</div>
         <div class="metric-value amber" id="m-pend">—</div>
         <div class="metric-label">Pendentes</div>
         <div class="metric-sub">aguardando ação</div>
@@ -336,6 +367,35 @@ tbody tr:hover td { background: var(--card-hover); }
         <div class="metric-value green" id="m-conc">—</div>
         <div class="metric-label">Concluídas</div>
         <div class="metric-sub">finalizadas</div>
+      </div>
+    </div>
+
+    <div class="kpi-section-label">Por tipo de solicitação (clique para filtrar)</div>
+    <div class="fluxo-kpis">
+      <div class="fluxo-card prov" id="kpi-prov" onclick="filterByFluxoCard('prov')">
+        <div class="fluxo-top"><span class="fluxo-title">Provadores</span><span class="fluxo-dot" style="background:var(--purple)"></span></div>
+        <div class="fluxo-val" style="color:var(--purple)" id="k-prov-total">0</div>
+        <div class="fluxo-foot"><span>pedidos</span><span class="fluxo-pill zero" id="k-prov-pend">0 pend.</span></div>
+      </div>
+      <div class="fluxo-card emb" id="kpi-emb" onclick="filterByFluxoCard('emb')">
+        <div class="fluxo-top"><span class="fluxo-title">Embalagens</span><span class="fluxo-dot" style="background:var(--accent)"></span></div>
+        <div class="fluxo-val" style="color:var(--accent)" id="k-emb-total">0</div>
+        <div class="fluxo-foot"><span>pedidos</span><span class="fluxo-pill zero" id="k-emb-pend">0 pend.</span></div>
+      </div>
+      <div class="fluxo-card av" id="kpi-avaria" onclick="filterByFluxoCard('avaria')">
+        <div class="fluxo-top"><span class="fluxo-title">Avarias</span><span class="fluxo-dot" style="background:var(--amber)"></span></div>
+        <div class="fluxo-val" style="color:var(--amber)" id="k-av-total">0</div>
+        <div class="fluxo-foot"><span>registros</span><span class="fluxo-pill zero" id="k-av-pend">0 pend.</span></div>
+      </div>
+      <div class="fluxo-card fl" id="kpi-falta" onclick="filterByFluxoCard('falta')">
+        <div class="fluxo-top"><span class="fluxo-title">Faltas</span><span class="fluxo-dot" style="background:var(--red)"></span></div>
+        <div class="fluxo-val" style="color:var(--red)" id="k-fl-total">0</div>
+        <div class="fluxo-foot"><span>registros</span><span class="fluxo-pill zero" id="k-fl-pend">0 pend.</span></div>
+      </div>
+      <div class="fluxo-card rp" id="kpi-ruptura" onclick="filterByFluxoCard('ruptura')">
+        <div class="fluxo-top"><span class="fluxo-title">Rupturas</span><span class="fluxo-dot" style="background:var(--info)"></span></div>
+        <div class="fluxo-val" style="color:var(--info)" id="k-rp-total">0</div>
+        <div class="fluxo-foot"><span>alertas</span><span class="fluxo-pill zero" id="k-rp-pend">0 pend.</span></div>
       </div>
     </div>
 
@@ -382,7 +442,7 @@ tbody tr:hover td { background: var(--card-hover); }
     <div class="table-card">
       <div class="table-header-bar">
         <div class="table-title">Registro de solicitações</div>
-        <div class="table-subtitle">Provadores, Avarias, Faltas e Rupturas</div>
+        <div class="table-subtitle">Provadores, Embalagens, Avarias, Faltas e Rupturas</div>
       </div>
       <table>
         <thead>
@@ -545,6 +605,42 @@ function getFluxoInfo(s) {
   return { fluxo: fluxo, prov: Array.isArray(prov)?prov:[], emb: Array.isArray(emb)?emb:[], irreg: irreg, rupt: Array.isArray(rupt)?rupt:[] };
 }
 
+function filterByFluxoCard(tipo) {
+  var sel = document.getElementById('f-tipo');
+  sel.value = (sel.value === tipo) ? '' : tipo;
+  renderTable();
+}
+
+function updateFluxoKPIs() {
+  var c = { prov:0, provP:0, emb:0, embP:0, av:0, avP:0, fl:0, flP:0, rp:0, rpP:0 };
+  allData.forEach(function(s){
+    var info = getFluxoInfo(s);
+    var pend = (s.status === 'Pendente');
+    if (info.prov.length) { c.prov++; if (pend) c.provP++; }
+    if (info.emb.length)  { c.emb++;  if (pend) c.embP++; }
+    if (info.fluxo === 'avaria') { c.av++; if (pend) c.avP++; }
+    if (info.fluxo === 'falta')  { c.fl++; if (pend) c.flP++; }
+    if (info.fluxo === 'ruptura' || info.rupt.length) { c.rp++; if (pend) c.rpP++; }
+  });
+  function setKpi(prefix, tot, pend, cls) {
+    document.getElementById('k-' + prefix + '-total').textContent = tot;
+    var el = document.getElementById('k-' + prefix + '-pend');
+    el.textContent = pend + ' pend.';
+    el.className = 'fluxo-pill ' + (pend > 0 ? cls : 'zero');
+  }
+  setKpi('prov', c.prov, c.provP, 'prov');
+  setKpi('emb',  c.emb,  c.embP,  'emb');
+  setKpi('av',   c.av,   c.avP,   'av');
+  setKpi('fl',   c.fl,   c.flP,   'fl');
+  setKpi('rp',   c.rp,   c.rpP,   'rp');
+
+  var activeTipo = document.getElementById('f-tipo').value;
+  ['prov','emb','avaria','falta','ruptura'].forEach(function(t){
+    var card = document.getElementById('kpi-' + t);
+    if (card) card.classList.toggle('active-filter', activeTipo === t);
+  });
+}
+
 async function fetchWithRetry(url, tries) {
   tries = tries || 3;
   for (var i = 0; i < tries; i++) {
@@ -565,7 +661,7 @@ async function loadData() {
   try {
     var data = await fetchWithRetry(SCRIPT_URL + '?action=READ');
     allData = Array.isArray(data) ? data : [];
-    renderTable(); renderResumo();
+    renderTable(); renderResumo(); renderCustoProvadores();
     showToast('Dados atualizados!');
   } catch(e) {
     showToast('Erro ao carregar: ' + e.message);
@@ -574,6 +670,7 @@ async function loadData() {
 }
 
 function renderTable() {
+  updateFluxoKPIs();
   var loja = document.getElementById('f-loja').value;
   var status = document.getElementById('f-status').value;
   var tipo = document.getElementById('f-tipo').value;
@@ -604,7 +701,7 @@ function renderTable() {
     if (info.emb.length) tags += '<span class="item-chip emb">' + info.emb.length + ' emb.</span>';
     if (info.fluxo === 'avaria') tags += '<span class="item-chip av">Avaria (' + ((info.irreg && info.irreg.itens && info.irreg.itens.length) || 0) + ')</span>';
     if (info.fluxo === 'falta') tags += '<span class="item-chip fl">Falta (' + ((info.irreg && info.irreg.itens && info.irreg.itens.length) || 0) + ')</span>';
-    if (info.rupt.length) tags += '<span class="item-chip rp">' + info.rupt.length + ' ruptura(s)</span>';
+    if (info.rupt.length || info.fluxo === 'ruptura') tags += '<span class="item-chip rp">' + (info.rupt.length || 1) + ' ruptura(s)</span>';
     var sid = String(s.id || '');
     return '<tr>' +
       '<td style="text-align:center"><input type="checkbox" class="chk-row" value="' + sid + '"' + (selectedIds.indexOf(sid)!==-1?' checked':'') + ' onchange="toggleSelectRow(this)"></td>' +
@@ -614,7 +711,7 @@ function renderTable() {
       '<td>' + (tags || '—') + '</td>' +
       '<td style="color:var(--muted);font-size:12px;font-family:var(--mono)">' + (s.data ? new Date(s.data).toLocaleDateString('pt-BR') : '—') + '</td>' +
       '<td><span class="badge ' + (STATUS_MAP[s.status]||'badge-pendente') + '">' + (s.status||'Pendente') + '</span></td>' +
-      '<td style="display:flex;gap:6px"><button class="btn btn-sm btn-primary" onclick="openDetail(\'' + sid + '\')">Ver / Editar</button><button class="btn btn-delete btn-sm" onclick="deleteItem(\'' + sid + '\')">🗑</button></td>' +
+      '<td style="display:flex;gap:6px"><button class="btn btn-sm btn-primary" onclick="openDetail('' + sid + '')">Ver / Editar</button><button class="btn btn-delete btn-sm" onclick="deleteItem('' + sid + '')">🗑</button></td>' +
     '</tr>';
   }).join('');
 }
@@ -729,8 +826,8 @@ function exportMonthlyCSV() {
   downloadCSV(rows, 'solicitacoes_' + (m||'todos') + '_' + (a||'todos') + '.csv');
 }
 
-// ══ CUSTO_MAP (cole aqui o seu objeto CUSTO_MAP completo do arquivo original) ══
-var CUSTO_MAP = {"48130":71.24};
+// ══ CUSTO_MAP RESTAURADO (todos os SKUs do histórico) ══
+var CUSTO_MAP = {"48130":71.24,"50677":29.54,"56402":73.72,"74029":37.2,"51802":11.7,"85797":32.44,"52044":36.79,"59875":25.52,"77524":53.57,"58506":41.43,"84387":32.68,"48303":25.18,"77990":31.93,"87101":15.82,"48313":26.98,"58372":54.58,"55595":12.91,"50756":28.84,"52618":10.18,"47196":15.09,"50713":17.15,"85163":29.47,"90321":53.74,"85644":31.34,"76665":31.16,"88019":32.75,"27858":7.6,"57206":7.6,"57826":10.87,"82815":10.26,"57822":17.3,"48307":24.41,"94539":23.2,"82689":46.19,"52619":21.57,"77685":53.8,"57438":12.81,"56979":15.36,"51244":55.47,"53353":13.45,"48664":30.3,"54231":76.52,"82686":26.38,"51239":13.56,"49154":73.72,"58132":17.27,"56973":15.36,"82052":13.79,"88135":32.27,"83971":37.69,"77988":115.38,"50022":42.76,"81331":47.75,"77129":32.72,"89457":39.27,"51467":41.59,"90219":15.97,"54457":67.72,"50678":21.02,"49250":35.15,"51123":13.14,"50881":30.28,"89816":63.06,"84385":50.33,"87819":11.68,"77989":319.9,"52507":46.23,"74096":29.69,"82690":23.78,"53518":63.07,"55363":54.26,"85920":13.84,"48508":25.31,"48060":54.92,"52638":20.88,"49252":42.74,"54657":42.61,"54658":89.78,"56724":13.56,"83060":18.96,"86895":37.42,"88396":31.09,"87139":24.0,"75315":13.17,"88010":25.22,"75320":17.29,"88015":25.22,"88017":20.2,"76689":14.0,"56974":12.99,"88522":13.51,"75318":14.91,"81623":23.06,"88016":13.84,"57444":11.13,"86990":27.74,"82688":49.92,"87896":62.28,"58373":24.6,"53346":15.42,"88100":26.55,"55505":13.28,"49893":10.47,"79451":11.41,"54101":43.34,"5009":27.81,"56868":4.35,"89368":19.47,"89369":54.9,"58185":6.27,"48310":26.12,"85606":23.56,"50662":28.33,"86983":56.68,"87951":146.89,"82685":21.12,"51704":30.38,"85645":33.74,"58991":42.39,"49812":49.92,"47629":42.63,"48141":77.16,"76700":30.12,"51213":34.33,"84391":87.57,"50651":34.42,"84808":9.31,"75374":23.97,"56959":18.32,"56907":16.58,"57595":9.11,"56851":13.48,"27707":26.48,"87773":25.28,"85054":21.7,"75754":25.6,"50705":21.17,"53921":12.12,"71500":12.13,"53427":19.21,"85666":42.13,"48676":10.06,"88739":16.98,"74043":36.38,"49766":27.54,"53847":4.74,"52752":35.58,"55366":28.74,"94188":12.58,"88102":11.56,"87886":12.25,"57504":116.24,"59469":32.95,"90712":14.38,"90720":14.36,"90709":14.45,"85677":5.75,"77517":78.69,"81628":22.1,"51163":14.54,"75372":22.71,"90722":14.27,"84213":22.86,"48296":56.29,"48280":17.91,"30181":34.22,"56849":17.05,"56853":13.63,"56848":9.13,"56858":9.13,"76661":15.75,"55588":15.22,"53838":17.19,"85097":18.54,"89366":15.53,"55426":4.75,"58734":49.9,"58189":5.37,"89261":29.48,"59877":6.94,"70693":7.37,"5546":23.29,"49245":36.93,"57042":11.74,"87818":11.38,"95419":11.49,"55237":16.6,"88663":41.19,"55596":10.57,"52860":20.46,"90721":14.23,"90729":14.3,"90662":16.79,"84390":49.32,"89370":8.17,"56807":8.67,"56852":9.13,"51147":30.28,"90711":14.42,"52797":24.77,"52795":32.43,"90665":16.81,"75765":21.73,"75755":16.12,"90713":13.53,"59053":17.48,"59051":31.24,"51276":26.01,"51279":22.26,"51275":24.62,"55502":22.44,"52620":30.03,"51179":21.15,"88669":41.65,"81849":36.59,"81756":31.62,"48145":27.27,"90654":25.0,"87820":11.4,"4539":42.64,"75742":25.77,"92222":8.54,"90717":14.38,"84182":14.94,"88077":29.61,"83529":59.59,"47949":93.61,"88364":56.18,"59555":40.0,"73608":35.74,"49888":12.5,"50704":16.83,"87821":16.18,"87787":35.03,"56879":20.3,"53297":16.19,"56895":22.32,"53299":19.48,"53292":20.9,"53305":16.58,"53311":16.89,"59394":22.48,"56880":20.87,"59382":19.88,"56886":20.16,"56898":21.71,"56883":21.79,"56893":18.42,"56900":23.62,"56897":16.07,"56881":20.8,"56885":20.87,"53300":16.6,"56894":15.93,"53294":22.09,"53293":17.61,"53310":20.87,"56884":20.17,"56899":21.79,"56882":18.42,"56888":21.63,"56890":18.42,"56887":15.41,"90674":16.56,"90670":15.2,"90671":16.53,"90715":16.52,"90727":14.33,"90723":14.34,"90728":14.3,"90724":14.33,"1790":17.02,"90710":14.43,"90672":16.55,"90714":13.56,"90667":16.71,"90669":16.59,"90716":16.46,"90718":14.36,"59392":22.48,"90726":14.33,"75316":15.36,"56978":15.36,"75293":15.36,"56977":15.36,"75300":15.36,"75313":15.36,"75299":15.36,"56866":11.33,"56961":12.45,"56913":9.07,"56960":14.73,"56726":14.15,"56723":15.87,"56728":20.06,"56727":15.2,"56722":20.06,"57810":11.51,"57821":8.12,"56720":11.42,"57825":10.91,"57828":10.58,"58193":11.4,"58191":5.01,"88823":42.4,"85481":2.86,"52832":10.21,"76666":25.41,"86369":18.09,"73367":7.29,"49193":37.2,"47950":60.92,"48146":89.93,"49765":64.74,"84214":49.92,"48143":44.5,"49249":33.5,"56841":11.34,"58186":5.79,"50380":11.35,"85239":55.18,"49878":11.97,"55207":9.4,"55985":20.87,"56906":6.91,"88103":18.92,"75296":15.36,"56941":9.59,"52862":20.46,"79437":14.99,"57753":19.17,"56869":4.69,"56846":10.41,"79434":15.14,"75294":17.29,"84260":20.97,"87898":22.13,"59438":5.01,"50653":16.78,"47147":5.21,"53743":1.36,"53742":1.92,"59834":4.49,"87142":4.23,"85935":27.42,"85856":42.68,"45551":10.75,"90719":14.36,"56446":77.9,"90664":16.79,"82549":25.67,"90666":16.79,"50680":14.04,"88301":21.6,"57211":12.92,"47321":25.91,"88664":41.19,"58628":12.03,"56873":4.52,"86869":21.7,"53375":21.57,"89662":11.55,"59019":26.22,"53099":19.76,"4520":42.68,"47905":56.41,"51180":14.24,"88820":49.49,"88821":50.88,"52051":54.2,"88129":4.36,"52095":43.49,"52878":17.21,"88903":8.36,"54230":169.33,"89660":15.1,"83124":12.05,"85483":6.18,"47962":16.25,"49924":12.02,"87102":11.17,"80479":9.03,"80444":12.19,"47851":29.62,"49228":4.4,"85667":35.26,"75776":11.8,"81621":12.53,"87315":5.87,"50956":6.41,"58526":22.94,"90116":20.04,"88101":11.56,"88098":11.56,"79452":14.45,"52493":22.53,"59876":15.01,"77917":4.96,"49680":33.83,"58480":87.24,"58996":43.93,"58192":8.98,"1806":16.54,"90658":24.91,"87272":14.01,"88027":32.56,"53386":32.72,"48287":22.7,"59049":40.83,"59045":40.83,"59050":40.83,"59048":40.83,"51273":24.5,"85864":27.31,"82609":33.93,"59436":25.89,"88012":23.38,"88018":13.75,"83059":35.23,"76824":21.48,"74055":26.15,"55592":23.1,"75756":14.79,"56877":5.91,"70668":16.45,"48290":15.55,"79439":13.09,"83770":26.9,"51441":12.42,"57607":14.34,"56874":6.05,"40090":6.33,"19734":22.64,"90660":24.93,"90668":16.66,"87771":3.54,"84392":46.84};
 
 var filteredData = null;
 function applyMetricsFilter() {
@@ -792,3 +889,4 @@ loadData();
 </script>
 </body>
 </html>
+Exibindo painel_analista.html…
