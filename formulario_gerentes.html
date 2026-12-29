@@ -1,3 +1,5 @@
+index.html
+100%
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -205,6 +207,63 @@ select{
 .btn-add.mint{background:var(--mint)}
 .btn-add.blue{background:var(--blue)}
 .btn-add:active{transform:translate(2px,2px);box-shadow:none}
+
+/* FOTOS DAS CAIXAS */
+.photo-section{
+  margin-top:1.15rem;
+  padding-top:1rem;
+  border-top:2px dashed var(--ink);
+}
+.photo-drop{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:1rem;
+  background:var(--cream);
+  border:2px dashed var(--ink);
+  border-radius:14px;
+  cursor:pointer;
+  text-align:center;
+  transition:background 0.12s;
+}
+.photo-drop:hover{background:#FFFDF5}
+.photo-drop input{display:none}
+.photo-drop-title{font-size:13px;font-weight:700;color:var(--ink)}
+.photo-drop-sub{font-size:11px;color:var(--muted);font-weight:500}
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:10px;
+}
+.photo-thumb{
+  position:relative;
+  border:2px solid var(--ink);
+  border-radius:12px;
+  overflow:hidden;
+  background:#fff;
+  aspect-ratio:1/1;
+  box-shadow:var(--shadow-sm);
+}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-thumb .rm-foto{
+  position:absolute;
+  top:5px;right:5px;
+  width:24px;height:24px;
+  border-radius:50%;
+  border:1.5px solid var(--ink);
+  background:#fff;
+  color:var(--ink);
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  line-height:1;
+}
+.photo-thumb .rm-foto:hover{background:#FECACA}
+.photo-count{font-size:11px;font-weight:700;color:var(--muted);margin-top:6px}
 
 .btn-submit{
   width:100%;background:var(--ink);color:#fff;font-family:var(--font);font-size:15px;font-weight:700;
@@ -484,6 +543,18 @@ select{
               <div class="field"><label>Quantidade</label><input type="number" id="avaria-qtd" min="1" value="1"></div>
             </div>
             <button type="button" class="btn-add pink" style="width:100%" onclick="addAvaria()">+ Adicionar item avariado</button>
+
+            <div class="photo-section">
+              <label>Fotos das caixas / produtos avariados <span class="req">*</span></label>
+              <label class="photo-drop">
+                <input type="file" id="avaria-fotos-input" accept="image/*" multiple onchange="handleFotos('avaria', this.files)">
+                <span style="font-size:22px">📷</span>
+                <span class="photo-drop-title">Toque para tirar foto ou escolher da galeria</span>
+                <span class="photo-drop-sub">Obrigatório para lançamento na plataforma (até 5 fotos)</span>
+              </label>
+              <div class="photo-grid" id="avaria-fotos-grid"></div>
+              <div class="photo-count" id="avaria-fotos-count"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -514,6 +585,18 @@ select{
               </div>
               <div><label>Qtd</label><input type="number" id="falta-qtd" min="1" value="1"></div>
               <div><label style="visibility:hidden">x</label><button type="button" class="btn-add mint" onclick="addFalta()">+ Add</button></div>
+            </div>
+
+            <div class="photo-section">
+              <label>Fotos das caixas / etiquetas <span class="req">*</span></label>
+              <label class="photo-drop">
+                <input type="file" id="falta-fotos-input" accept="image/*" multiple onchange="handleFotos('falta', this.files)">
+                <span style="font-size:22px">📷</span>
+                <span class="photo-drop-title">Toque para tirar foto ou escolher da galeria</span>
+                <span class="photo-drop-sub">Obrigatório para lançamento na plataforma (até 5 fotos)</span>
+              </label>
+              <div class="photo-grid" id="falta-fotos-grid"></div>
+              <div class="photo-count" id="falta-fotos-count"></div>
             </div>
           </div>
         </div>
@@ -566,6 +649,8 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwE3-miBQxtPK9b42mOYoF
 var SKU_MAP = {};
 var fluxoAtual = null;
 var provItems = [], embItems = [], avariaItems = [], faltaItems = [], rupturaItems = [];
+var fotosMap = { avaria: [], falta: [] };
+var MAX_FOTOS = 5;
 var lojaData = [], dupPendingType = null, dupPendingData = null, _submitting = false;
 
 async function loadSKUs() {
@@ -613,6 +698,75 @@ function showInlineAlert(type, msg) {
   el.textContent = msg;
   el.classList.add('show');
   setTimeout(function(){ el.classList.remove('show'); }, 3500);
+}
+
+/* COMPRESSÃO E UPLOAD DE FOTOS */
+function comprimirImagem(file) {
+  return new Promise(function(resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var maxDim = 1280;
+        var w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+        var base64 = dataUrl.split(',')[1];
+        resolve({
+          nome: (file.name || 'foto.jpg').replace(/\.[^.]+$/, '') + '.jpg',
+          mimeType: 'image/jpeg',
+          base64: base64,
+          preview: dataUrl
+        });
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleFotos(tipo, fileList) {
+  var files = Array.from(fileList || []);
+  if (!files.length) return;
+  var restantes = MAX_FOTOS - fotosMap[tipo].length;
+  if (restantes <= 0) {
+    showInlineAlert(tipo, 'Limite máximo de ' + MAX_FOTOS + ' fotos atingido.');
+    return;
+  }
+  var selecionados = files.slice(0, restantes);
+  for (var i = 0; i < selecionados.length; i++) {
+    try {
+      var foto = await comprimirImagem(selecionados[i]);
+      fotosMap[tipo].push(foto);
+    } catch(e) {
+      showInlineAlert(tipo, 'Não foi possível ler uma das imagens.');
+    }
+  }
+  document.getElementById(tipo + '-fotos-input').value = '';
+  renderFotos(tipo);
+}
+
+function removeFoto(tipo, idx) {
+  fotosMap[tipo].splice(idx, 1);
+  renderFotos(tipo);
+}
+
+function renderFotos(tipo) {
+  var grid = document.getElementById(tipo + '-fotos-grid');
+  var cnt = document.getElementById(tipo + '-fotos-count');
+  var lista = fotosMap[tipo];
+  grid.innerHTML = lista.map(function(f, i) {
+    return '<div class="photo-thumb"><img src="' + f.preview + '" alt="Foto ' + (i+1) + '"><button type="button" class="rm-foto" onclick="removeFoto(\'' + tipo + '\',' + i + ')">×</button></div>';
+  }).join('');
+  cnt.textContent = lista.length ? (lista.length + ' de ' + MAX_FOTOS + ' foto(s) anexada(s)') : '';
 }
 
 async function onLojaChange() {
@@ -769,15 +923,19 @@ async function submitForm() {
   } else if (fluxoAtual === 'avaria') {
     var nfA = document.getElementById('avaria-nf').value.trim();
     if (!nfA || !avariaItems.length) { alert('Informe a NF e ao menos um item.'); return; }
+    if (!fotosMap.avaria.length) { alert('Anexe ao menos 1 foto das caixas ou produtos avariados.'); return; }
     payload.nf = nfA; payload.telefone = document.getElementById('avaria-tel').value.trim();
     payload.responsavel_recebimento = document.getElementById('avaria-resp').value.trim() || gerente;
-    payload.itens = avariaItems; payload.anexos = [];
+    payload.itens = avariaItems;
+    payload.anexos = fotosMap.avaria.map(function(f){ return { nome: f.nome, mimeType: f.mimeType, base64: f.base64 }; });
   } else if (fluxoAtual === 'falta') {
     var nfF = document.getElementById('falta-nf').value.trim();
     if (!nfF || !faltaItems.length) { alert('Informe a NF e ao menos um item.'); return; }
+    if (!fotosMap.falta.length) { alert('Anexe ao menos 1 foto das caixas ou etiquetas.'); return; }
     payload.nf = nfF; payload.telefone = document.getElementById('falta-tel').value.trim();
     payload.responsavel_recebimento = document.getElementById('falta-resp').value.trim() || gerente;
-    payload.itens = faltaItems; payload.anexos = [];
+    payload.itens = faltaItems;
+    payload.anexos = fotosMap.falta.map(function(f){ return { nome: f.nome, mimeType: f.mimeType, base64: f.base64 }; });
   } else if (fluxoAtual === 'ruptura') {
     if (!rupturaItems.length) { alert('Adicione ao menos uma ruptura.'); return; }
     payload.rupturas = rupturaItems;
@@ -802,7 +960,9 @@ async function submitForm() {
 function novaForm() {
   _submitting = false;
   provItems = []; embItems = []; avariaItems = []; faltaItems = []; rupturaItems = []; lojaData = [];
+  fotosMap = { avaria: [], falta: [] };
   renderProv(); renderEmb(); renderAvaria(); renderFalta(); renderRuptura();
+  renderFotos('avaria'); renderFotos('falta');
   ['f-loja','f-gerente','f-obs','avaria-nf','avaria-tel','avaria-resp','falta-nf','falta-tel','falta-resp'].forEach(function(id){
     var el = document.getElementById(id); if (el) el.value = '';
   });
@@ -818,3 +978,4 @@ loadSKUs();
 </script>
 </body>
 </html>
+Exibindo index.html…
