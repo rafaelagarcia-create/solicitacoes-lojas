@@ -561,7 +561,26 @@ tbody tr:hover td { background: var(--card-hover); }
           <option value="emb">Com Embalagens</option>
         </select>
       </div>
-      <span class="filter-count" id="tbl-count"></span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="filter-count" id="tbl-count"></span>
+        <select id="csv-mes" title="Mês para exportação CSV" style="padding:6px 10px;font-size:12px">
+          <option value="">Todos os meses</option>
+          <option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option>
+          <option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option>
+          <option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option>
+          <option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
+        </select>
+        <select id="csv-ano" title="Ano para exportação CSV" style="padding:6px 10px;font-size:12px">
+          <option value="">Todos os anos</option>
+          <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
+        </select>
+        <button class="btn btn-sm" id="btn-csv-sel" onclick="exportSelectedCSV()" style="display:none;border-color:var(--accent);color:var(--accent)">
+          ⬇ Selecionadas (<span id="csv-sel-count">0</span>)
+        </button>
+        <button class="btn btn-sm btn-primary" onclick="exportMonthlyCSV()">
+          ⬇ CSV Mensal
+        </button>
+      </div>
     </div>
 
     <div class="table-card">
@@ -574,6 +593,7 @@ tbody tr:hover td { background: var(--card-hover); }
       <table>
         <thead>
           <tr>
+            <th style="width:36px;text-align:center"><input type="checkbox" id="chk-all" onchange="toggleSelectAll(this)" title="Selecionar todas visíveis"></th>
             <th>ID</th><th>Loja</th><th>Gerente</th><th>Itens</th><th>Data</th><th>Status</th><th>Ações</th>
           </tr>
         </thead>
@@ -724,7 +744,11 @@ tbody tr:hover td { background: var(--card-hover); }
         <textarea id="edit-resposta" placeholder="Adicione uma anotação interna..."></textarea>
       </div>
     </div>
-    <div class="modal-foot">
+    <div class="modal-foot"><div class="modal-foot">
+  <button class="btn" onclick="exportSingleCSV(currentId)" style="margin-right:auto">⬇ Exportar CSV desta solicitação</button>
+  <button class="btn" onclick="closeModal()">Cancelar</button>
+  <button class="btn btn-primary" id="btn-save" onclick="saveEdit()">Salvar alterações</button>
+</div>
       <button class="btn" onclick="closeModal()">Cancelar</button>
       <button class="btn btn-primary" id="btn-save" onclick="saveEdit()">Salvar alterações</button>
     </div>
@@ -823,7 +847,7 @@ function renderTable() {
 
   var tb = document.getElementById('tbody-sol');
   if (!rows.length) {
-    tb.innerHTML = '<tr><td colspan="7"><div class="empty">Nenhuma solicitação encontrada.</div></td></tr>';
+    tb.innerHTML = '<tr><td colspan="8"><div class="empty">Nenhuma solicitação encontrada.</div></td></tr>';
     return;
   }
   tb.innerHTML = rows.map(function(s) {
@@ -836,6 +860,7 @@ function renderTable() {
     var cls = STATUS_MAP[s.status] || 'badge-pendente';
     var sid = String(s.id || '');
     return '<tr>' +
+      '<td style="text-align:center"><input type="checkbox" class="chk-row" value="' + sid + '"' + (selectedIds.indexOf(sid) !== -1 ? ' checked' : '') + ' onchange="toggleSelectRow(this)"></td>' +
       '<td><span style="font-family:var(--mono);font-size:11px;color:var(--hint)">' + sid.slice(-10) + '</span></td>' +
       '<td><span class="loja-chip">' + s.loja + '</span></td>' +
       '<td style="font-weight:600">' + s.gerente + '</td>' +
@@ -1351,7 +1376,156 @@ document.addEventListener('DOMContentLoaded',function(){
   var uz=document.getElementById('upload-zone');
   if(uz){ uz.addEventListener('click',function(){ document.getElementById('file-input').click(); }); uz.addEventListener('dragover',dragOver); uz.addEventListener('dragleave',dragLeave); uz.addEventListener('drop',dropFile); }
 });
+// ── EXPORTAÇÃO CSV (Mensal por loja / Selecionadas / Individual) ──
+var selectedIds = [];
 
+function toggleSelectRow(chk) {
+  var id = String(chk.value);
+  var idx = selectedIds.indexOf(id);
+  if (chk.checked && idx === -1) selectedIds.push(id);
+  if (!chk.checked && idx !== -1) selectedIds.splice(idx, 1);
+  updateSelectionUI();
+}
+
+function toggleSelectAll(master) {
+  var chks = document.querySelectorAll('.chk-row');
+  chks.forEach(function(c) {
+    c.checked = master.checked;
+    var id = String(c.value);
+    var idx = selectedIds.indexOf(id);
+    if (master.checked && idx === -1) selectedIds.push(id);
+    if (!master.checked && idx !== -1) selectedIds.splice(idx, 1);
+  });
+  updateSelectionUI();
+}
+
+function updateSelectionUI() {
+  var btn = document.getElementById('btn-csv-sel');
+  var cnt = document.getElementById('csv-sel-count');
+  if (cnt) cnt.textContent = selectedIds.length;
+  if (btn) btn.style.display = selectedIds.length ? 'inline-flex' : 'none';
+  var master = document.getElementById('chk-all');
+  var chks = document.querySelectorAll('.chk-row');
+  if (master && chks.length) {
+    master.checked = Array.from(chks).every(function(c) { return c.checked; });
+  }
+}
+
+function csvEsc(v) {
+  var s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+  if (s.indexOf(';') !== -1 || s.indexOf('"') !== -1) {
+    s = '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+function buildCSV(sols) {
+  var headers = ['ID','Data','Loja','Gerente','Status','Tipo','Codigo_SKU','Item','Qtd','Custo_Unit_BRL','Custo_Total_BRL','Obs_Gerente','Resposta_Interna'];
+  var lines = [headers.join(';')];
+
+  sols.slice().sort(function(a, b) {
+    var cmpLoja = String(a.loja || '').localeCompare(String(b.loja || ''));
+    if (cmpLoja !== 0) return cmpLoja;
+    return new Date(a.data) - new Date(b.data);
+  }).forEach(function(s) {
+    var dt = s.data ? new Date(s.data).toLocaleDateString('pt-BR') : '';
+    var hasProv = s.provadores && s.provadores.length;
+    var hasEmb  = s.embalagens && s.embalagens.length;
+
+    if (hasProv) {
+      s.provadores.forEach(function(p) {
+        var sku = String(p.codigo || '');
+        var qtd = Number(p.qtd || 1);
+        var cu  = (typeof CUSTO_MAP !== 'undefined' && CUSTO_MAP[sku]) ? Number(CUSTO_MAP[sku]) : 0;
+        var ct  = cu * qtd;
+        lines.push([
+          csvEsc(s.id), csvEsc(dt), csvEsc(s.loja), csvEsc(s.gerente), csvEsc(s.status),
+          'Provador', csvEsc(sku), csvEsc(p.nome), qtd,
+          cu.toFixed(2).replace('.', ','), ct.toFixed(2).replace('.', ','),
+          csvEsc(s.obs), csvEsc(s.resposta)
+        ].join(';'));
+      });
+    }
+    if (hasEmb) {
+      s.embalagens.forEach(function(e) {
+        lines.push([
+          csvEsc(s.id), csvEsc(dt), csvEsc(s.loja), csvEsc(s.gerente), csvEsc(s.status),
+          'Embalagem', '', csvEsc(e.item), Number(e.qtd || 1),
+          '', '',
+          csvEsc(s.obs), csvEsc(s.resposta)
+        ].join(';'));
+      });
+    }
+    if (!hasProv && !hasEmb) {
+      lines.push([
+        csvEsc(s.id), csvEsc(dt), csvEsc(s.loja), csvEsc(s.gerente), csvEsc(s.status),
+        'Sem itens', '', '', '', '', '',
+        csvEsc(s.obs), csvEsc(s.resposta)
+      ].join(';'));
+    }
+  });
+
+  return '\uFEFF' + lines.join('\r\n');
+}
+
+function downloadCSV(content, filename) {
+  var blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function exportMonthlyCSV() {
+  var mes = document.getElementById('csv-mes').value;
+  var ano = document.getElementById('csv-ano').value;
+  var loja = document.getElementById('f-loja').value;
+  var sols = allData.filter(function(s) {
+    if (loja && s.loja !== loja) return false;
+    var d = new Date(s.data);
+    if (mes && (d.getMonth() + 1) !== parseInt(mes, 10)) return false;
+    if (ano && d.getFullYear() !== parseInt(ano, 10)) return false;
+    return true;
+  });
+  if (!sols.length) {
+    showToast('Nenhuma solicitação encontrada para o período.');
+    return;
+  }
+  var tagMes = mes ? ('0' + mes).slice(-2) : 'todos';
+  var tagAno = ano || 'anos';
+  var tagLoja = loja ? '_' + loja.split(' - ')[0] : '_todas_lojas';
+  downloadCSV(buildCSV(sols), 'solicitacoes_' + tagAno + '-' + tagMes + tagLoja + '.csv');
+  showToast('CSV mensal exportado (' + sols.length + ' solicitação(ões))!');
+}
+
+function exportSelectedCSV() {
+  if (!selectedIds.length) {
+    showToast('Selecione ao menos uma solicitação.');
+    return;
+  }
+  var sols = allData.filter(function(s) {
+    return selectedIds.indexOf(String(s.id)) !== -1;
+  });
+  if (!sols.length) return;
+  downloadCSV(buildCSV(sols), 'solicitacoes_selecionadas_' + sols.length + '.csv');
+  showToast('CSV das selecionadas exportado!');
+}
+
+function exportSingleCSV(id) {
+  var s = allData.find(function(x) { return String(x.id) === String(id); });
+  if (!s) {
+    showToast('Solicitação não encontrada.');
+    return;
+  }
+  var safeId = String(s.id || 'solicitacao').replace(/[^a-zA-Z0-9_-]/g, '');
+  downloadCSV(buildCSV([s]), 'solicitacao_' + safeId + '.csv');
+  showToast('CSV da solicitação exportado!');
+}
+  
 </script>
 </body>
 </html>
