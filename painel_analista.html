@@ -241,6 +241,12 @@ tbody tr:hover td { background: var(--card-hover); }
 .detail-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
 .detail-item:last-child { border-bottom: none; }
 .sku-tag { font-family: var(--mono); font-size: 10.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 6px; border-radius: 5px; margin-top: 3px; display: inline-block; }
+.anexos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 8px; }
+.anexo-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.anexo-thumb { width: 100%; height: 96px; object-fit: cover; background: var(--surface3); display: block; cursor: pointer; }
+.anexo-actions { display: flex; gap: 4px; padding: 6px; justify-content: space-between; border-top: 1px solid var(--border-soft); }
+.anexo-link { flex: 1; text-align: center; font-size: 11px; font-weight: 600; text-decoration: none; padding: 4px 6px; border-radius: 6px; background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.anexo-link:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 .qty-tag { font-family: var(--mono); font-size: 11px; font-weight: 600; background: var(--card); border: 1px solid var(--border); padding: 3px 10px; border-radius: 7px; white-space: nowrap; }
 .form-row { margin-bottom: 14px; }
 .form-row label { display: block; font-size: 10.5px; color: var(--text-2); margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--mono); }
@@ -701,6 +707,7 @@ function renderTable() {
     if (info.emb.length) tags += '<span class="item-chip emb">' + info.emb.length + ' emb.</span>';
     if (info.fluxo === 'avaria') tags += '<span class="item-chip av">Avaria (' + ((info.irreg && info.irreg.itens && info.irreg.itens.length) || 0) + ')</span>';
     if (info.fluxo === 'falta') tags += '<span class="item-chip fl">Falta (' + ((info.irreg && info.irreg.itens && info.irreg.itens.length) || 0) + ')</span>';
+    if (info.irreg && Array.isArray(info.irreg.anexos) && info.irreg.anexos.length) tags += '<span class="item-chip" style="background:var(--surface2);color:var(--text-2);border:1px solid var(--border)">📷 ' + info.irreg.anexos.length + '</span>';
     if (info.rupt.length || info.fluxo === 'ruptura') tags += '<span class="item-chip rp">' + (info.rupt.length || 1) + ' ruptura(s)</span>';
     var sid = String(s.id || '');
     return '<tr>' +
@@ -739,9 +746,26 @@ function openDetail(id) {
   var mi = document.getElementById('modal-irregularidades');
   if (info.irreg && !Array.isArray(info.irreg) && (info.irreg.nf || (info.irreg.itens && info.irreg.itens.length))) {
     var itensIr = info.irreg.itens || [];
+    var anexosIr = Array.isArray(info.irreg.anexos) ? info.irreg.anexos : [];
+    var anexosHtml = '';
+    if (anexosIr.length) {
+      anexosHtml = '<div class="detail-block"><div class="detail-title">📷 Fotos das caixas / produtos (' + anexosIr.length + ')</div><div class="anexos-grid">' +
+        anexosIr.map(function(ax, idx){
+          var openUrl = ax.url || ax.viewUrl || '#';
+          var dlUrl = ax.downloadUrl || openUrl;
+          var thumb = ax.viewUrl || openUrl;
+          return '<div class="anexo-card">' +
+            '<a href="' + openUrl + '" target="_blank" rel="noopener"><img class="anexo-thumb" src="' + thumb + '" alt="Foto ' + (idx+1) + '" onerror="this.style.display=\'none\'"></a>' +
+            '<div class="anexo-actions">' +
+              '<a class="anexo-link" href="' + openUrl + '" target="_blank" rel="noopener">Abrir</a>' +
+              '<a class="anexo-link" href="' + dlUrl + '" target="_blank" rel="noopener">Baixar</a>' +
+            '</div>' +
+          '</div>';
+        }).join('') + '</div></div>';
+    }
     mi.innerHTML = '<div class="detail-block"><div class="detail-title">Irregularidade (' + (info.irreg.tipoFluxo||info.fluxo) + ') · NF ' + (info.irreg.nf||'—') + '</div>' +
       '<div style="font-size:12px;color:var(--text-2);margin-bottom:8px">Recebimento: ' + (info.irreg.responsavel_recebimento||'—') + ' · Tel: ' + (info.irreg.telefone||'—') + '</div>' +
-      itensIr.map(function(it){ return '<div class="detail-item"><div><strong>' + (it.nome||'') + '</strong><br><span class="sku-tag">SKU ' + (it.codigo||'') + (it.tipo?' · '+it.tipo:'') + (it.caixa?' · Cx '+it.caixa:'') + '</span></div><span class="qty-tag">Qtd ' + (it.qtd||1) + '</span></div>'; }).join('') + '</div>';
+      itensIr.map(function(it){ return '<div class="detail-item"><div><strong>' + (it.nome||'') + '</strong><br><span class="sku-tag">SKU ' + (it.codigo||'') + (it.tipo?' · '+it.tipo:'') + (it.caixa?' · Cx '+it.caixa:'') + '</span></div><span class="qty-tag">Qtd ' + (it.qtd||1) + '</span></div>'; }).join('') + '</div>' + anexosHtml;
   } else mi.innerHTML = '';
 
   document.getElementById('modal-rupturas').innerHTML = info.rupt.length ?
