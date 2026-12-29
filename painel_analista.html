@@ -1420,54 +1420,25 @@ function csvEsc(v) {
 }
 
 function buildCSV(sols) {
-  var headers = ['ID','Data','Loja','Gerente','Status','Tipo','Codigo_SKU','Item','Qtd','Custo_Unit_BRL','Custo_Total_BRL','Obs_Gerente','Resposta_Interna'];
-  var lines = [headers.join(';')];
+  var lines = [];
 
   sols.slice().sort(function(a, b) {
     var cmpLoja = String(a.loja || '').localeCompare(String(b.loja || ''));
     if (cmpLoja !== 0) return cmpLoja;
     return new Date(a.data) - new Date(b.data);
   }).forEach(function(s) {
-    var dt = s.data ? new Date(s.data).toLocaleDateString('pt-BR') : '';
-    var hasProv = s.provadores && s.provadores.length;
-    var hasEmb  = s.embalagens && s.embalagens.length;
-
-    if (hasProv) {
+    if (s.provadores && s.provadores.length) {
       s.provadores.forEach(function(p) {
-        var sku = String(p.codigo || '');
-        var qtd = Number(p.qtd || 1);
-        var cu  = (typeof CUSTO_MAP !== 'undefined' && CUSTO_MAP[sku]) ? Number(CUSTO_MAP[sku]) : 0;
-        var ct  = cu * qtd;
-        lines.push([
-          csvEsc(s.id), csvEsc(dt), csvEsc(s.loja), csvEsc(s.gerente), csvEsc(s.status),
-          'Provador', csvEsc(sku), csvEsc(p.nome), qtd,
-          cu.toFixed(2).replace('.', ','), ct.toFixed(2).replace('.', ','),
-          csvEsc(s.obs), csvEsc(s.resposta)
-        ].join(';'));
+        var sku = String(p.codigo || '').replace(/\D/g, '').trim();
+        var qtd = parseInt(p.qtd || 1, 10);
+        if (!sku || isNaN(qtd) || qtd <= 0) return;
+        lines.push(sku + ';' + qtd);
       });
-    }
-    if (hasEmb) {
-      s.embalagens.forEach(function(e) {
-        lines.push([
-          csvEsc(s.id), csvEsc(dt), csvEsc(s.loja), csvEsc(s.gerente), csvEsc(s.status),
-          'Embalagem', '', csvEsc(e.item), Number(e.qtd || 1),
-          '', '',
-          csvEsc(s.obs), csvEsc(s.resposta)
-        ].join(';'));
-      });
-    }
-    if (!hasProv && !hasEmb) {
-      lines.push([
-        csvEsc(s.id), csvEsc(dt), csvEsc(s.loja), csvEsc(s.gerente), csvEsc(s.status),
-        'Sem itens', '', '', '', '', '',
-        csvEsc(s.obs), csvEsc(s.resposta)
-      ].join(';'));
     }
   });
 
-  return '\uFEFF' + lines.join('\r\n');
+  return lines.join('\r\n');
 }
-
 function downloadCSV(content, filename) {
   var blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
   var url = URL.createObjectURL(blob);
