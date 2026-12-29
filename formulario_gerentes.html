@@ -7,44 +7,85 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#3B82F6;--green-dark:#2563EB;--green-light:rgba(59,130,246,0.15);--border:rgba(255,255,255,0.08);--bg:#0A0F1E;--surface:#111827;--surface2:#1A2235;--text:#F1F5F9;--muted:#94A3B8;--hint:#475569;--red:#EF4444;--red-light:rgba(239,68,68,0.15);--amber:#F59E0B;--amber-light:rgba(245,158,11,0.15);--amber-dark:#FCD34D;--purple:#8B5CF6;--purple-light:rgba(139,92,246,0.15);--purple-text:#A78BFA;--blue:#3B82F6;--blue-light:rgba(59,130,246,0.15);--font:'Sora',sans-serif;--radius:12px}
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh} ::selection{background:rgba(59,130,246,0.3)}
-.header{background:linear-gradient(135deg,#0A0F1E 0%,#1A2235 50%,#0F172A 100%);border-bottom:1px solid rgba(59,130,246,0.2);padding:2rem 1.5rem 1.5rem;color:#fff;text-align:center;position:relative;overflow:hidden}.header::after{content:"";position:absolute;top:-50%;right:-20%;width:400px;height:400px;background:radial-gradient(circle,rgba(59,130,246,0.1) 0%,transparent 70%);pointer-events:none}
+:root{
+  --green:#3B82F6;--green-dark:#2563EB;--green-light:rgba(59,130,246,0.15);
+  --border:rgba(255,255,255,0.08);--bg:#0A0F1E;--surface:#111827;--surface2:#1A2235;
+  --text:#F1F5F9;--muted:#94A3B8;--hint:#64748B;
+  --red:#EF4444;--red-light:rgba(239,68,68,0.15);--red-text:#FCA5A5;
+  --amber:#F59E0B;--amber-light:rgba(245,158,11,0.15);--amber-dark:#FCD34D;
+  --purple:#8B5CF6;--purple-light:rgba(139,92,246,0.15);--purple-text:#C4B5FD;
+  --blue:#3B82F6;--blue-light:rgba(59,130,246,0.15);--blue-text:#93C5FD;
+  --emerald:#10B981;--emerald-light:rgba(16,185,129,0.15);
+  --font:'Sora',sans-serif;--radius:12px
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+::selection{background:rgba(59,130,246,0.3)}
+.header{background:linear-gradient(135deg,#0A0F1E 0%,#1A2235 50%,#0F172A 100%);border-bottom:1px solid rgba(59,130,246,0.2);padding:2rem 1.5rem 1.5rem;color:#fff;text-align:center;position:relative;overflow:hidden}
+.header::after{content:"";position:absolute;top:-50%;right:-20%;width:400px;height:400px;background:radial-gradient(circle,rgba(59,130,246,0.1) 0%,transparent 70%);pointer-events:none}
 .header .brand{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.7;margin-bottom:6px}
 .header h1{font-size:22px;font-weight:700;line-height:1.2}
 .header p{font-size:13px;opacity:0.8;margin-top:6px}
-.content{max-width:560px;margin:0 auto;padding:1.5rem 1rem 4rem}
-.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:0.75rem;overflow:hidden}
-.card-header{padding:0.875rem 1rem 0.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
-.card-icon{width:32px;height:32px;border-radius:8px;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.content{max-width:580px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:0.85rem;overflow:hidden}
+.card-header{padding:0.875rem 1rem 0.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.card-icon{width:34px;height:34px;border-radius:9px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .card-header h2{font-size:14px;font-weight:600}
-.card-header p{font-size:11px;color:var(--muted)}
+.card-header p{font-size:11px;color:var(--muted);margin-top:2px}
 .card-body{padding:1rem}
 .field{margin-bottom:0.875rem}.field:last-child{margin-bottom:0}
-label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid .field{margin-bottom:0}
+.form-grid .field.full{grid-column:1 / -1}
+@media(max-width:480px){.form-grid{grid-template-columns:1fr}}
+label{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em}
 .req{color:var(--red)}
 input[type=text],input[type=number],select,textarea{width:100%;font-family:var(--font);font-size:14px;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;background:#1A2235;color:var(--text);outline:none;transition:border-color 0.15s,box-shadow 0.15s;-webkit-appearance:none;appearance:none}
 input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,0.15)}
 textarea{resize:vertical;min-height:72px}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7D74' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-.sku-hint{font-size:12px;color:var(--green-dark);background:var(--green-light);border-radius:8px;padding:8px 12px;margin-top:6px;display:none;font-weight:500}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394A3B8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+
+/* SELETOR DE FLUXOS */
+.fluxo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.fluxo-btn{background:#1A2235;border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:left;cursor:pointer;transition:all 0.15s;color:var(--text);font-family:var(--font);display:flex;align-items:flex-start;gap:10px}
+.fluxo-btn:hover{border-color:rgba(255,255,255,0.2);background:#1F2940}
+.fluxo-dot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.fluxo-title{font-size:13px;font-weight:600;line-height:1.2}
+.fluxo-sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+.fluxo-btn.active[data-fluxo="provador"]{border-color:var(--blue);background:rgba(59,130,246,0.14);box-shadow:0 0 0 2px rgba(59,130,246,0.15)}
+.fluxo-btn.active[data-fluxo="avaria"]{border-color:var(--amber);background:rgba(245,158,11,0.14);box-shadow:0 0 0 2px rgba(245,158,11,0.15)}
+.fluxo-btn.active[data-fluxo="falta"]{border-color:var(--red);background:rgba(239,68,68,0.14);box-shadow:0 0 0 2px rgba(239,68,68,0.15)}
+.fluxo-btn.active[data-fluxo="ruptura"]{border-color:var(--purple);background:rgba(139,92,246,0.14);box-shadow:0 0 0 2px rgba(139,92,246,0.15)}
+.fluxo-panel{display:none}
+.fluxo-panel.active{display:block;animation:fadeIn 0.2s ease}
+
+/* SKU & ITENS */
+.sku-hint{font-size:12px;color:var(--blue-text);background:var(--blue-light);border-radius:8px;padding:7px 10px;margin-top:6px;display:none;font-weight:500}
 .sku-hint.show{display:block}
-.sku-hint.error{background:var(--red-light);color:var(--red)}
+.sku-hint.error{background:var(--red-light);color:var(--red-text)}
 .sku-small{font-size:11px;color:var(--hint);margin-top:4px}
-.items-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.item-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:start;background:#1A2235;border:1px solid var(--border);border-radius:10px;padding:10px 12px}
-.item-name{font-size:13px;font-weight:500;padding-top:4px}
-.item-sub{font-size:10px;color:var(--muted)}
-.item-row input[type=number]{width:80px;text-align:center}
-.rm{background:none;border:none;cursor:pointer;color:var(--hint);font-size:18px;padding:0 4px;line-height:1;margin-top:2px}
+.items-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.item-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:#1A2235;border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.item-row.no-qty{grid-template-columns:1fr auto}
+.item-name{font-size:13px;font-weight:500}
+.item-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.item-row input[type=number]{width:74px;text-align:center;padding:8px}
+.rm{background:none;border:none;cursor:pointer;color:var(--hint);font-size:20px;padding:0 4px;line-height:1}
 .rm:hover{color:var(--red)}
-.add-row{display:grid;grid-template-columns:1fr 72px auto;gap:6px;align-items:end}
-.btn-add{background:rgba(59,130,246,0.1);color:#60A5FA;border:1.5px dashed rgba(59,130,246,0.4);border-radius:10px;font-family:var(--font);font-size:13px;font-weight:500;padding:11px 14px;cursor:pointer;white-space:nowrap}
-.btn-add:hover{background:rgba(59,130,246,0.2)}
+.add-row{display:grid;grid-template-columns:1fr 72px auto;gap:8px;align-items:start}
+.btn-add{background:rgba(59,130,246,0.12);color:#60A5FA;border:1.5px dashed rgba(59,130,246,0.45);border-radius:10px;font-family:var(--font);font-size:13px;font-weight:500;padding:11px 14px;cursor:pointer;white-space:nowrap;transition:background 0.15s}
+.btn-add:hover{background:rgba(59,130,246,0.22)}
+.btn-add.amber{background:rgba(245,158,11,0.12);color:var(--amber-dark);border-color:rgba(245,158,11,0.45)}
+.btn-add.amber:hover{background:rgba(245,158,11,0.22)}
+.btn-add.red{background:rgba(239,68,68,0.12);color:var(--red-text);border-color:rgba(239,68,68,0.45)}
+.btn-add.red:hover{background:rgba(239,68,68,0.22)}
+.btn-add.purple{background:rgba(139,92,246,0.12);color:var(--purple-text);border-color:rgba(139,92,246,0.45)}
+.btn-add.purple:hover{background:rgba(139,92,246,0.22)}
+
 .submit-wrap{margin-top:1rem}
 .btn-submit{width:100%;background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff;font-family:var(--font);font-size:15px;font-weight:600;padding:14px;border:none;border-radius:var(--radius);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;box-shadow:0 4px 20px rgba(59,130,246,0.3)}
 .btn-submit:hover{background:linear-gradient(135deg,#2563EB,#1D4ED8)}
 .btn-submit:disabled{opacity:0.6;cursor:not-allowed}
+
 .success{display:none;text-align:center;padding:3rem 1.5rem}
 .check-circle{width:64px;height:64px;background:rgba(59,130,246,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;border:2px solid rgba(59,130,246,0.3)}
 .success h2{font-size:20px;font-weight:700;margin-bottom:8px}
@@ -53,63 +94,48 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .btn-novo:hover{background:var(--green-light)}
 
 /* PAINEL DE SITUAÇÃO */
-.painel-situacao{display:none;margin-bottom:1rem}
+.painel-situacao{display:none;margin-bottom:0.85rem}
 .painel-situacao.show{display:block}
-.painel-header{background:var(--surface2);color:#fff;border-bottom:1px solid var(--border);padding:1rem 1.25rem;border-radius:var(--radius) var(--radius) 0 0;display:flex;align-items:center;gap:10px}
-.painel-header h3{font-size:14px;font-weight:600}
-.painel-body{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:1.25rem;}
-.painel-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
-.stat-box{background:#1A2235;border-radius:10px;padding:12px;text-align:center;border:1px solid var(--border)}
-.stat-value{font-size:18px;font-weight:700;font-family:'Sora',sans-serif}
-.stat-label{font-size:11px;color:var(--muted);margin-top:3px}
-.stat-box.green .stat-value{color:#10B981}
-.stat-box.amber .stat-value{color:#F59E0B}
-.stat-box.blue .stat-value{color:#3B82F6}
+.painel-header{background:var(--surface2);color:#fff;border-bottom:1px solid var(--border);padding:0.9rem 1.15rem;border-radius:var(--radius) var(--radius) 0 0;display:flex;align-items:center;gap:10px}
+.painel-header h3{font-size:13px;font-weight:600}
+.painel-body{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:1rem}
+.painel-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.stat-box{background:#1A2235;border-radius:10px;padding:10px;text-align:center;border:1px solid var(--border)}
+.stat-value{font-size:18px;font-weight:700}
+.stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+.stat-box.green .stat-value{color:var(--emerald)}
+.stat-box.amber .stat-value{color:var(--amber)}
+.stat-box.blue .stat-value{color:var(--blue)}
 .sol-list{display:flex;flex-direction:column;gap:8px}
-.sol-item{background:var(--bg);border-radius:10px;padding:12px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sol-item{background:var(--bg);border-radius:10px;padding:11px 12px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sol-item-info{flex:1}
 .sol-item-data{font-size:11px;color:var(--hint);margin-bottom:3px}
 .sol-item-itens{font-size:12px;color:var(--muted)}
 .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
 .badge-pendente{background:var(--purple-light);color:var(--purple-text)}
-.badge-em-andamento{background:var(--blue-light);color:var(--blue)}
-.badge-concluido{background:var(--green-light);color:var(--green-dark)}
+.badge-em-andamento{background:var(--blue-light);color:var(--blue-text)}
+.badge-concluido{background:var(--emerald-light);color:var(--emerald)}
 .badge-alerta{background:var(--amber-light);color:var(--amber-dark)}
-.badge-critico{background:var(--red-light);color:var(--red)}
-.painel-loading{text-align:center;padding:1.5rem;color:var(--hint);font-size:13px}
-.painel-empty{text-align:center;padding:1.5rem;color:var(--hint);font-size:13px}
-.semana-label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+.badge-critico{background:var(--red-light);color:var(--red-text)}
+.painel-loading,.painel-empty{text-align:center;padding:1.25rem;color:var(--hint);font-size:13px}
+.semana-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
 
 /* MODAL CONFIRMAÇÃO */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
 .modal-overlay.open{display:flex}
-.modal{background:#111827;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.1);padding:1.5rem;width:100%;max-width:400px;margin:1rem;box-shadow:0 24px 80px rgba(0,0,0,0.6)}
+.modal{background:#111827;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.12);padding:1.5rem;width:100%;max-width:400px;margin:1rem;box-shadow:0 24px 80px rgba(0,0,0,0.6)}
 .modal-icon{width:48px;height:48px;background:var(--amber-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:22px}
 .modal h3{font-size:15px;font-weight:600;text-align:center;margin-bottom:8px}
 .modal p{font-size:13px;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:1rem}
-.modal-just label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em}
-.modal-just textarea{width:100%;font-family:var(--font);font-size:13px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;background:#1A2235;color:var(--text);outline:none;resize:vertical;min-height:72px}
-.modal-just textarea:focus{border-color:var(--amber)}
+.modal-just textarea{min-height:72px}
 .modal-actions{display:flex;gap:8px;margin-top:1rem}
 .btn-cancelar{flex:1;font-family:var(--font);font-size:13px;font-weight:500;padding:10px;border-radius:10px;border:1.5px solid var(--border);background:#1A2235;color:var(--muted);cursor:pointer}
 .btn-confirmar{flex:1;font-family:var(--font);font-size:13px;font-weight:500;padding:10px;border-radius:10px;border:none;background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff;cursor:pointer}
-.btn-confirmar:hover{background:#d48a1a}
 
+.inline-alert{display:none;background:var(--amber-light);border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--amber-dark);margin-bottom:10px;font-weight:500;animation:fadeIn 0.2s ease}
+.inline-alert.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
-.inline-alert {
-  display: none;
-  background: var(--amber-light);
-  border: 1px solid rgba(245,158,11,0.3);
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 13px;
-  color: var(--amber-dark);
-  margin-bottom: 10px;
-  font-weight: 500;
-  animation: fadeIn 0.2s ease;
-}
-.inline-alert.show { display: block; }
-@keyframes fadeIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:translateY(0)} }
 .loading-screen{position:fixed;inset:0;background:#0D1117;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;z-index:999;transition:opacity 0.4s}
 .loading-screen.hidden{opacity:0;pointer-events:none}
 .loading-screen h2{font-size:18px;font-weight:600;margin-top:1rem}
@@ -137,7 +163,7 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     <h3>Item já solicitado recentemente</h3>
     <p id="modal-dup-msg">Este item já foi adicionado em uma solicitação no último mês. Tem certeza que deseja adicionar novamente?</p>
     <div class="modal-just">
-      <label>Justificativa <span style="color:var(--red)">*</span></label>
+      <label>Justificativa <span class="req">*</span></label>
       <textarea id="modal-dup-just" placeholder="Ex: Estoque acabou antes do prazo, solicitação anterior não foi atendida..."></textarea>
     </div>
     <div class="modal-actions">
@@ -149,8 +175,8 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
 <div class="header">
   <div class="brand">O Boticário</div>
-  <h1>Solicitação de Materiais</h1>
-  <p>Preencha o formulário para registrar sua solicitação</p>
+  <h1>Solicitações de Loja</h1>
+  <p>Provadores, Avarias, Faltas e Rupturas</p>
 </div>
 
 <div class="content">
@@ -167,9 +193,12 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
           <label>Loja <span class="req">*</span></label>
           <select id="f-loja" onchange="onLojaChange()">
             <option value="">Selecione a loja</option>
-            <option>7891 - Shopping</option><option>5188 - Assaí</option>
-            <option>14441 - Metro</option><option>23419 - Max</option>
-            <option>20086 - Bonfiglioli</option><option>8951 - Rio Pequeno</option>
+            <option>7891 - Shopping</option>
+            <option>5188 - Assaí</option>
+            <option>14441 - Metro</option>
+            <option>23419 - Max</option>
+            <option>20086 - Bonfiglioli</option>
+            <option>8951 - Rio Pequeno</option>
           </select>
         </div>
         <div class="field">
@@ -196,233 +225,231 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
       </div>
     </div>
 
-    <!-- PROVADORES -->
+    <!-- SELETOR DOS 4 FLUXOS -->
     <div class="card">
       <div class="card-header">
-        <div class="card-icon"><svg width="16" height="16" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M12 7V5M12 17v2"/></svg></div>
-        <div><h2>Provadores</h2><p>Produtos que precisam de demonstrador</p></div>
+        <div class="card-icon"><svg width="16" height="16" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <div><h2>Tipo de Solicitação</h2><p>Escolha o fluxo que deseja registrar</p></div>
       </div>
       <div class="card-body">
-        <div class="inline-alert" id="alert-prov"></div>
-        <div class="items-list" id="prov-list"><div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum produto adicionado ainda.</div></div>
-        <div class="add-row">
-          <div>
-            <label>Código do produto</label>
-            <input type="text" id="prov-sku" placeholder="Ex: 48130" oninput="previewProv()">
-            <div class="sku-hint" id="prov-hint"></div>
-            <div class="sku-small">Nome preenche automaticamente</div>
-          </div>
-          <div><label>Qtd</label><input type="number" id="prov-qtd" min="1" value="1"></div>
-          <div><label style="visibility:hidden">x</label><button class="btn-add" onclick="tryAddProv()">+ Add</button></div>
+        <div class="fluxo-grid">
+          <button type="button" class="fluxo-btn active" data-fluxo="provador" onclick="setFluxo('provador')">
+            <span class="fluxo-dot" style="background:var(--blue)"></span>
+            <div>
+              <div class="fluxo-title">Provadores</div>
+              <div class="fluxo-sub">Demonstradores e embalagens</div>
+            </div>
+          </button>
+          <button type="button" class="fluxo-btn" data-fluxo="avaria" onclick="setFluxo('avaria')">
+            <span class="fluxo-dot" style="background:var(--amber)"></span>
+            <div>
+              <div class="fluxo-title">Avarias</div>
+              <div class="fluxo-sub">Itens danificados no recebimento</div>
+            </div>
+          </button>
+          <button type="button" class="fluxo-btn" data-fluxo="falta" onclick="setFluxo('falta')">
+            <span class="fluxo-dot" style="background:var(--red)"></span>
+            <div>
+              <div class="fluxo-title">Faltas</div>
+              <div class="fluxo-sub">Divergência de quantidade na NF</div>
+            </div>
+          </button>
+          <button type="button" class="fluxo-btn" data-fluxo="ruptura" onclick="setFluxo('ruptura')">
+            <span class="fluxo-dot" style="background:var(--purple)"></span>
+            <div>
+              <div class="fluxo-title">Rupturas</div>
+              <div class="fluxo-sub">Produtos sem estoque na loja</div>
+            </div>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- EMBALAGENS -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-icon"><svg width="16" height="16" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-        <div><h2>Embalagens (Antilhas)</h2><p>Materiais necessários</p></div>
-      </div>
-      <div class="card-body">
-        <div class="inline-alert" id="alert-emb"></div>
-        <div class="items-list" id="emb-list"><div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum material adicionado ainda.</div></div>
-        <div class="add-row">
-          <div>
-            <label>Material</label>
-            <select id="emb-item">
-              <option value="">Selecione...</option>
-              <option>Sacola PP — CAIXA C/300</option><option>Sacola P — CAIXA C/200</option>
-              <option>Sacola M — CAIXA C/200</option><option>Sacola G — CAIXA C/100</option>
-              <option>Papel de Seda — PACOTE C/200</option>
-              <option>Etiqueta Vermelha (preço) — ROLO</option>
-              <option>Etiqueta Branca (preço) — ROLO</option>
-              <option>Ribbon (tinta impressora) — UND</option>
-              <option>Lamina Olfativa — CAIXA C/3000</option>
-              <option>Etiqueta de Prove — PACOTE</option>
-            </select>
-          </div>
-          <div><label>Qtd</label><input type="number" id="emb-qtd" min="1" value="1"></div>
-          <div><label style="visibility:hidden">x</label><button class="btn-add" onclick="tryAddEmb()">+ Add</button></div>
+    <!-- ═══ FLUXO 1: PROVADORES & EMBALAGENS ═══ -->
+    <div class="fluxo-panel active" id="panel-provador">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><svg width="16" height="16" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M12 7V5M12 17v2"/></svg></div>
+          <div><h2>Provadores</h2><p>Produtos que precisam de demonstrador</p></div>
         </div>
-      </div>
-    </div>
-
-
-    <!-- IRREGULARIDADES -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-icon" style="background:rgba(239,68,68,0.1)">
-          <svg width="16" height="16" fill="none" stroke="#FCA5A5" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </div>
-        <div><h2>Irregularidades no Recebimento</h2><p>Registre falta, avaria ou defeito</p></div>
-      </div>
-      <div class="card-body">
-
-        <!-- DADOS COMUNS -->
-        <div class="form-grid" style="margin-bottom:1rem">
-          <div class="field">
-            <label>Nº da Nota Fiscal</label>
-            <input type="text" id="irreg-nf" placeholder="Ex: 123456">
-          </div>
-          <div class="field">
-            <label>Telefone</label>
-            <input type="text" id="irreg-tel" placeholder="(00) 00000-0000">
-          </div>
-        </div>
-
-        <!-- SELETOR TIPO -->
-        <div class="field" style="margin-bottom:1rem">
-          <label>Tipo de irregularidade</label>
-          <select id="irreg-tipo-select" onchange="onIrregTipoChange()">
-            <option value="">Selecione o tipo...</option>
-            <option value="falta">🔴 Falta</option>
-            <option value="avaria">🟡 Avaria</option>
-            <option value="defeito">🟣 Defeito de Fábrica</option>
-          </select>
-        </div>
-
-        <!-- FALTA -->
-        <div class="irreg-section" id="irreg-falta">
-          <div class="irreg-header falta">🔴 Produtos com falta no recebimento</div>
-          <div class="inline-alert" id="alert-irreg-falta"></div>
-          <div class="irreg-items-list" id="falta-list">
-            <div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum item adicionado ainda.</div>
-          </div>
+        <div class="card-body">
+          <div class="inline-alert" id="alert-prov"></div>
+          <div class="items-list" id="prov-list"><div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum produto adicionado ainda.</div></div>
           <div class="add-row">
             <div>
               <label>Código do produto</label>
+              <input type="text" id="prov-sku" placeholder="Ex: 48130" oninput="previewSKU('prov-sku','prov-hint')">
+              <div class="sku-hint" id="prov-hint"></div>
+              <div class="sku-small">Nome preenche automaticamente</div>
+            </div>
+            <div><label>Qtd</label><input type="number" id="prov-qtd" min="1" value="1"></div>
+            <div><label style="visibility:hidden">x</label><button type="button" class="btn-add" onclick="tryAddProv()">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"><svg width="16" height="16" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+          <div><h2>Embalagens (Antilhas)</h2><p>Materiais necessários (opcional)</p></div>
+        </div>
+        <div class="card-body">
+          <div class="inline-alert" id="alert-emb"></div>
+          <div class="items-list" id="emb-list"><div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum material adicionado ainda.</div></div>
+          <div class="add-row">
+            <div>
+              <label>Material</label>
+              <select id="emb-item">
+                <option value="">Selecione...</option>
+                <option>Sacola PP — CAIXA C/300</option>
+                <option>Sacola P — CAIXA C/200</option>
+                <option>Sacola M — CAIXA C/200</option>
+                <option>Sacola G — CAIXA C/100</option>
+                <option>Papel de Seda — PACOTE C/200</option>
+                <option>Etiqueta Vermelha (preço) — ROLO</option>
+                <option>Etiqueta Branca (preço) — ROLO</option>
+                <option>Ribbon (tinta impressora) — UND</option>
+                <option>Lamina Olfativa — CAIXA C/3000</option>
+                <option>Etiqueta de Prove — PACOTE</option>
+              </select>
+            </div>
+            <div><label>Qtd</label><input type="number" id="emb-qtd" min="1" value="1"></div>
+            <div><label style="visibility:hidden">x</label><button type="button" class="btn-add" onclick="tryAddEmb()">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FLUXO 2: AVARIAS ═══ -->
+    <div class="fluxo-panel" id="panel-avaria">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:var(--amber-light)">
+            <svg width="16" height="16" fill="none" stroke="#F59E0B" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div><h2>Avarias no Recebimento</h2><p>Informe a NF e os itens danificados</p></div>
+        </div>
+        <div class="card-body">
+          <div class="form-grid" style="margin-bottom:1rem">
+            <div class="field">
+              <label>Nº da Nota Fiscal <span class="req">*</span></label>
+              <input type="text" id="avaria-nf" placeholder="Ex: 123456">
+            </div>
+            <div class="field">
+              <label>Telefone</label>
+              <input type="text" id="avaria-tel" placeholder="(11) 99999-9999">
+            </div>
+            <div class="field full">
+              <label>Responsável pelo recebimento</label>
+              <input type="text" id="avaria-resp" placeholder="Se diferente da gerente">
+            </div>
+          </div>
+
+          <div class="inline-alert" id="alert-avaria"></div>
+          <div class="items-list" id="avaria-list"><div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum item avariado adicionado ainda.</div></div>
+
+          <div class="form-grid" style="margin-bottom:10px">
+            <div class="field">
+              <label>Código do produto <span class="req">*</span></label>
+              <input type="text" id="avaria-sku" placeholder="Ex: 48130" oninput="previewSKU('avaria-sku','avaria-hint')">
+              <div class="sku-hint" id="avaria-hint"></div>
+            </div>
+            <div class="field">
+              <label>Tipo de avaria <span class="req">*</span></label>
+              <select id="avaria-tipo">
+                <option value="">Selecione...</option>
+                <option>Amassado</option>
+                <option>Quebrado</option>
+                <option>Vazando</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Nº da caixa</label>
+              <input type="text" id="avaria-caixa" placeholder="Ex: 001">
+            </div>
+            <div class="field">
+              <label>Quantidade</label>
+              <input type="number" id="avaria-qtd" min="1" value="1">
+            </div>
+          </div>
+          <button type="button" class="btn-add amber" style="width:100%" onclick="addAvaria()">+ Adicionar item avariado</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FLUXO 3: FALTAS ═══ -->
+    <div class="fluxo-panel" id="panel-falta">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:var(--red-light)">
+            <svg width="16" height="16" fill="none" stroke="#EF4444" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div><h2>Faltas no Recebimento</h2><p>Informe a NF e os itens que faltaram</p></div>
+        </div>
+        <div class="card-body">
+          <div class="form-grid" style="margin-bottom:1rem">
+            <div class="field">
+              <label>Nº da Nota Fiscal <span class="req">*</span></label>
+              <input type="text" id="falta-nf" placeholder="Ex: 123456">
+            </div>
+            <div class="field">
+              <label>Telefone</label>
+              <input type="text" id="falta-tel" placeholder="(11) 99999-9999">
+            </div>
+            <div class="field full">
+              <label>Responsável pelo recebimento</label>
+              <input type="text" id="falta-resp" placeholder="Se diferente da gerente">
+            </div>
+          </div>
+
+          <div class="inline-alert" id="alert-falta"></div>
+          <div class="items-list" id="falta-list"><div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum item faltante adicionado ainda.</div></div>
+
+          <div class="add-row">
+            <div>
+              <label>Código do produto <span class="req">*</span></label>
               <input type="text" id="falta-sku" placeholder="Ex: 48130" oninput="previewSKU('falta-sku','falta-hint')">
               <div class="sku-hint" id="falta-hint"></div>
             </div>
-            <div><label>Qtd faltando</label><input type="number" id="falta-qtd" min="1" value="1"></div>
-            <div><label style="visibility:hidden">x</label><button class="btn-add" onclick="addIrregItem('falta')">+ Add</button></div>
+            <div><label>Qtd falta</label><input type="number" id="falta-qtd" min="1" value="1"></div>
+            <div><label style="visibility:hidden">x</label><button type="button" class="btn-add red" onclick="addFalta()">+ Add</button></div>
           </div>
         </div>
+      </div>
+    </div>
 
-        <!-- AVARIA -->
-        <div class="irreg-section" id="irreg-avaria">
-          <div class="irreg-header avaria">🟡 Produtos com avaria</div>
-          <div class="inline-alert" id="alert-irreg-avaria"></div>
-          <div class="irreg-items-list" id="avaria-list">
-            <div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum item adicionado ainda.</div>
+    <!-- ═══ FLUXO 4: RUPTURAS ═══ -->
+    <div class="fluxo-panel" id="panel-ruptura">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background:var(--purple-light)">
+            <svg width="16" height="16" fill="none" stroke="#8B5CF6" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
           </div>
-          <div style="margin-bottom:10px">
-            <div class="form-grid">
-              <div class="field">
-                <label>Código do produto</label>
-                <input type="text" id="avaria-sku" placeholder="Ex: 48130" oninput="previewSKU('avaria-sku','avaria-hint')">
-                <div class="sku-hint" id="avaria-hint"></div>
-              </div>
-              <div class="field">
-                <label>Tipo de avaria</label>
-                <select id="avaria-tipo">
-                  <option value="">Selecione...</option>
-                  <option>Amassado</option>
-                  <option>Quebrado</option>
-                  <option>Vazando</option>
-                  <option>Outro</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Nº da caixa</label>
-                <input type="text" id="avaria-caixa" placeholder="Ex: 001">
-              </div>
-              <div class="field">
-                <label>Quantidade</label>
-                <input type="number" id="avaria-qtd" min="1" value="1">
-              </div>
-            </div>
-            <button class="btn-add" style="width:100%;margin-top:4px" onclick="addIrregItem('avaria')">+ Adicionar item</button>
-          </div>
+          <div><h2>Rupturas de Estoque</h2><p>Produtos zerados ou com alta procura na loja</p></div>
         </div>
+        <div class="card-body">
+          <div class="inline-alert" id="alert-ruptura"></div>
+          <div class="items-list" id="ruptura-list"><div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhuma ruptura adicionada ainda.</div></div>
 
-        <!-- DEFEITO DE FÁBRICA -->
-        <div class="irreg-section" id="irreg-defeito">
-          <div class="irreg-header defeito">🟣 Defeito de fábrica</div>
-
-          <!-- SUB-TIPO DEFEITO -->
-          <div style="margin-bottom:1rem">
-            <label>Origem</label>
-            <div class="origem-toggle">
-              <button class="origem-btn active" id="origem-loja" onclick="setOrigem('loja')">🏪 Identificado na loja</button>
-              <button class="origem-btn" id="origem-consumidor" onclick="setOrigem('consumidor')">👤 Troca por consumidor</button>
+          <div class="form-grid" style="margin-bottom:10px">
+            <div class="field full">
+              <label>Código do produto (SKU) <span class="req">*</span></label>
+              <input type="text" id="ruptura-sku" placeholder="Ex: 48130" oninput="previewSKU('ruptura-sku','ruptura-hint')">
+              <div class="sku-hint" id="ruptura-hint"></div>
+            </div>
+            <div class="field full">
+              <label>Observação do item (opcional)</label>
+              <input type="text" id="ruptura-obs" placeholder="Ex: Zerou hoje, muita procura no balcão">
             </div>
           </div>
-
-          <div class="consumidor-fields" id="consumidor-fields">
-            <div class="form-grid" style="margin-bottom:1rem">
-              <div class="field full">
-                <label>Nome do consumidor</label>
-                <input type="text" id="defeito-consumidor-nome" placeholder="Nome completo">
-              </div>
-              <div class="field">
-                <label>CPF</label>
-                <input type="text" id="defeito-consumidor-cpf" placeholder="000.000.000-00">
-              </div>
-              <div class="field">
-                <label>Celular</label>
-                <input type="text" id="defeito-consumidor-cel" placeholder="(00) 00000-0000">
-              </div>
-            </div>
-          </div>
-
-          <div class="inline-alert" id="alert-irreg-defeito"></div>
-          <div class="irreg-items-list" id="defeito-list">
-            <div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum item adicionado ainda.</div>
-          </div>
-          <div style="margin-bottom:10px">
-            <div class="form-grid">
-              <div class="field">
-                <label>Código do produto</label>
-                <input type="text" id="defeito-sku" placeholder="Ex: 48130" oninput="previewSKU('defeito-sku','defeito-hint')">
-                <div class="sku-hint" id="defeito-hint"></div>
-              </div>
-              <div class="field">
-                <label>Quantidade</label>
-                <input type="number" id="defeito-qtd" min="1" value="1">
-              </div>
-              <div class="field full">
-                <label>Lote</label>
-                <input type="text" id="defeito-lote" placeholder="Código do lote">
-              </div>
-              <div class="field">
-                <label>Categoria do problema</label>
-                <select id="defeito-categoria">
-                  <option value="">Selecione...</option>
-                  <option>Embalagem danificada</option>
-                  <option>Produto com odor alterado</option>
-                  <option>Produto com textura alterada</option>
-                  <option>Produto com cor alterada</option>
-                  <option>Corpo estranho</option>
-                  <option>Vazamento</option>
-                  <option>Outro</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Motivo</label>
-                <select id="defeito-motivo">
-                  <option value="">Selecione...</option>
-                  <option>Defeito de fabricação</option>
-                  <option>Avaria no transporte</option>
-                  <option>Produto vencido</option>
-                  <option>Outro</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label>Observação</label>
-                <input type="text" id="defeito-obs" placeholder="Descreva o problema...">
-              </div>
-            </div>
-            <button class="btn-add" style="width:100%;margin-top:4px" onclick="addIrregItem('defeito')">+ Adicionar item</button>
-          </div>
+          <button type="button" class="btn-add purple" style="width:100%" onclick="addRuptura()">+ Adicionar ruptura</button>
         </div>
-
       </div>
     </div>
 
     <div class="submit-wrap">
-      <button class="btn-submit" id="btn-submit" onclick="submitForm()">
+      <button type="button" class="btn-submit" id="btn-submit" onclick="submitForm()">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         Enviar solicitação
       </button>
@@ -432,134 +459,22 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
   <div class="success" id="success-area">
     <div class="check-circle"><svg width="28" height="28" fill="none" stroke="#3B82F6" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
     <h2>Solicitação enviada!</h2>
-    <p>Sua solicitação foi registrada com sucesso.<br>O setor de demanda irá analisar e responder em breve.</p>
-    <button class="btn-novo" onclick="novaForm()">Fazer nova solicitação</button>
+    <p id="success-msg">Sua solicitação foi registrada com sucesso.<br>O setor de demanda irá analisar e responder em breve.</p>
+    <button type="button" class="btn-novo" onclick="novaForm()">Fazer nova solicitação</button>
   </div>
 </div>
 
 <script>
-var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGskfmdceePoP2xuCtojnQWx6JDFB9NnHLzCrwK8JxnECeOG2-emaNVcDgohidGjXi/exec';
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwE3-miBQxtPK9b42mOYoFkAtFkwn1k7wsqAYm0jX3_2a7N9k1SDgB5ObR5w-mM4Ue9/exec';
 var SKU_MAP = {};
-var provItems = [], embItems = [];
-var lojaData = []; // solicitacoes da loja selecionada
-var dupPendingType = null; // 'prov' ou 'emb'
-var dupPendingData = null; // {codigo, nome, qtd} ou {item, qtd}
+var fluxoAtual = 'provador';
+var provItems = [], embItems = [], avariaItems = [], faltaItems = [], rupturaItems = [];
+var lojaData = [];
+var dupPendingType = null;
+var dupPendingData = null;
+var _submitting = false;
 
 // ─── LOAD SKUs ───
-
-// ── IRREGULARIDADES ──
-var irregItems = { falta:[], avaria:[], defeito:[] };
-var defeitoOrigem = 'loja';
-
-function onIrregTipoChange() {
-  var tipo = document.getElementById('irreg-tipo-select').value;
-  document.querySelectorAll('.irreg-section').forEach(function(s){ s.classList.remove('active'); });
-  if(tipo) document.getElementById('irreg-' + tipo).classList.add('active');
-}
-
-function switchIrreg(tipo) {
-  document.querySelectorAll('.irreg-section').forEach(function(s){ s.classList.remove('active'); });
-  if(tipo) document.getElementById('irreg-' + tipo).classList.add('active');
-}
-
-function setOrigem(origem) {
-  defeitoOrigem = origem;
-  document.getElementById('origem-loja').classList.toggle('active', origem === 'loja');
-  document.getElementById('origem-consumidor').classList.toggle('active', origem === 'consumidor');
-  var cf = document.getElementById('consumidor-fields');
-  if(cf) cf.classList.toggle('show', origem === 'consumidor');
-}
-
-function addIrregItem(tipo) {
-  if(tipo === 'falta') {
-    var code = document.getElementById('falta-sku').value.trim();
-    var qtd = parseInt(document.getElementById('falta-qtd').value)||1;
-    if(!code){ alert('Digite o código do produto.'); return; }
-    var nome = SKU_MAP[code] || 'Produto não cadastrado';
-    irregItems.falta.push({ codigo:code, nome:nome, qtd:qtd });
-    document.getElementById('falta-sku').value='';
-    document.getElementById('falta-qtd').value='1';
-    document.getElementById('falta-hint').className='sku-hint';
-  } else if(tipo === 'avaria') {
-    var code = document.getElementById('avaria-sku').value.trim();
-    var tipoAv = document.getElementById('avaria-tipo').value;
-    var caixa = document.getElementById('avaria-caixa').value.trim();
-    var qtd = parseInt(document.getElementById('avaria-qtd').value)||1;
-    if(!code || !tipoAv){ alert('Preencha o código e o tipo de avaria.'); return; }
-    var nome = SKU_MAP[code] || 'Produto não cadastrado';
-    irregItems.avaria.push({ codigo:code, nome:nome, tipo:tipoAv, caixa:caixa, qtd:qtd });
-    document.getElementById('avaria-sku').value='';
-    document.getElementById('avaria-tipo').value='';
-    document.getElementById('avaria-caixa').value='';
-    document.getElementById('avaria-qtd').value='1';
-    document.getElementById('avaria-hint').className='sku-hint';
-  } else if(tipo === 'defeito') {
-    var code = document.getElementById('defeito-sku').value.trim();
-    var qtd = parseInt(document.getElementById('defeito-qtd').value)||1;
-    var lote = document.getElementById('defeito-lote').value.trim();
-    var loteVal = document.getElementById('defeito-lote-val').value.trim();
-    var cat = document.getElementById('defeito-categoria').value;
-    var mot = document.getElementById('defeito-motivo').value;
-    var obs = document.getElementById('defeito-obs').value.trim();
-    if(!code || !cat || !mot){ alert('Preencha o código, categoria e motivo.'); return; }
-    var nome = SKU_MAP[code] || 'Produto não cadastrado';
-    var consumidor = defeitoOrigem === 'consumidor' ? {
-      nome: document.getElementById('defeito-consumidor-nome').value.trim(),
-      cpf: document.getElementById('defeito-consumidor-cpf').value.trim(),
-      cel: document.getElementById('defeito-consumidor-cel').value.trim()
-    } : null;
-    irregItems.defeito.push({ codigo:code, nome:nome, qtd:qtd, lote:lote, loteVal:loteVal, categoria:cat, motivo:mot, obs:obs, origem:defeitoOrigem, consumidor:consumidor });
-    document.getElementById('defeito-sku').value='';
-    document.getElementById('defeito-qtd').value='1';
-    document.getElementById('defeito-lote').value='';
-    document.getElementById('defeito-lote-val').value='';
-    document.getElementById('defeito-categoria').value='';
-    document.getElementById('defeito-motivo').value='';
-    document.getElementById('defeito-obs').value='';
-    document.getElementById('defeito-hint').className='sku-hint';
-  }
-  renderIrregList(tipo);
-}
-
-function removeIrregItem(tipo, i) {
-  irregItems[tipo].splice(i,1);
-  renderIrregList(tipo);
-}
-
-function renderIrregList(tipo) {
-  var el = document.getElementById(tipo+'-list');
-  if(!el) return;
-  if(!irregItems[tipo].length){
-    el.innerHTML='<div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum item adicionado ainda.</div>';
-    return;
-  }
-  el.innerHTML = '';
-  irregItems[tipo].forEach(function(p, i) {
-    var detail = '';
-    if (tipo === 'avaria') detail = p.tipo + (p.caixa ? ' · Cx ' + p.caixa : '');
-    if (tipo === 'defeito') detail = p.categoria + ' · ' + p.motivo + (p.lote ? ' · Lote ' + p.lote : '');
-    var div = document.createElement('div');
-    div.className = 'irreg-item';
-    var hdr = document.createElement('div');
-    hdr.className = 'irreg-item-header';
-    var sp = document.createElement('span');
-    sp.className = 'irreg-item-name';
-    sp.textContent = p.nome;
-    var btn = document.createElement('button');
-    btn.className = 'rm';
-    btn.textContent = '×';
-    btn.onclick = (function(t, idx) { return function() { removeIrregItem(t, idx); }; })(tipo, i);
-    hdr.appendChild(sp);
-    hdr.appendChild(btn);
-    var det = document.createElement('div');
-    det.className = 'irreg-item-detail';
-    det.textContent = 'SKU ' + p.codigo + ' · Qtd ' + p.qtd + (detail ? ' · ' + detail : '');
-    div.appendChild(hdr);
-    div.appendChild(det);
-    el.appendChild(div);
-  });
-}
-
 async function loadSKUs() {
   var bar = document.getElementById('progress-bar');
   bar.style.width = '30%';
@@ -568,13 +483,52 @@ async function loadSKUs() {
     bar.style.width = '80%';
     SKU_MAP = await resp.json();
     bar.style.width = '100%';
-    setTimeout(function(){ document.getElementById('loading-screen').classList.add('hidden'); }, 300);
   } catch(e) {
-    document.getElementById('loading-screen').innerHTML = '<p style="padding:2rem;text-align:center">Erro ao carregar. Recarregue a página.</p>';
+    console.warn('Catálogo skus.json não carregado:', e);
+    bar.style.width = '100%';
+  } finally {
+    setTimeout(function(){ document.getElementById('loading-screen').classList.add('hidden'); }, 250);
   }
 }
 
-// ─── LOJA CHANGE ───
+// ─── SELETOR DE FLUXO ───
+function setFluxo(tipo) {
+  fluxoAtual = tipo;
+  document.querySelectorAll('.fluxo-btn').forEach(function(btn){
+    btn.classList.toggle('active', btn.getAttribute('data-fluxo') === tipo);
+  });
+  document.querySelectorAll('.fluxo-panel').forEach(function(p){
+    p.classList.remove('active');
+  });
+  var target = document.getElementById('panel-' + tipo);
+  if (target) target.classList.add('active');
+}
+
+// ─── PREVIEW SKU (GLOBAL) ───
+function previewSKU(inputId, hintId) {
+  var code = document.getElementById(inputId).value.trim();
+  var hint = document.getElementById(hintId);
+  if (!hint) return;
+  if (!code) { hint.className = 'sku-hint'; hint.textContent = ''; return; }
+  var nome = SKU_MAP[code];
+  if (nome) {
+    hint.textContent = '✓ ' + nome;
+    hint.className = 'sku-hint show';
+  } else {
+    hint.textContent = 'Código não encontrado no catálogo (será enviado mesmo assim)';
+    hint.className = 'sku-hint show error';
+  }
+}
+
+function showInlineAlert(type, msg) {
+  var el = document.getElementById('alert-' + type);
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(function(){ el.classList.remove('show'); }, 4000);
+}
+
+// ─── LOJA CHANGE & PAINEL ───
 async function onLojaChange() {
   var loja = document.getElementById('f-loja').value;
   var painel = document.getElementById('painel-situacao');
@@ -586,20 +540,46 @@ async function onLojaChange() {
     var resp = await fetch(SCRIPT_URL + '?action=READ');
     var all = await resp.json();
     lojaData = Array.isArray(all) ? all.filter(function(s){ return s.loja === loja; }) : [];
-    renderPainelSituacao(loja);
+    renderPainelSituacao();
   } catch(e) {
-    document.getElementById('painel-content').innerHTML = '<div class="painel-empty">Erro ao carregar dados.</div>';
+    document.getElementById('painel-content').innerHTML = '<div class="painel-empty">Não foi possível carregar o histórico agora.</div>';
   }
 }
 
-function renderPainelSituacao(loja) {
+function resumoSolicitacao(s) {
+  var partes = [];
+  if (Array.isArray(s.provadores) && s.provadores.length) partes.push(s.provadores.length + ' provador(es)');
+  if (Array.isArray(s.embalagens) && s.embalagens.length) partes.push(s.embalagens.length + ' embalagem(ns)');
+  if (s.irregularidades && !Array.isArray(s.irregularidades)) {
+    if (s.irregularidades.tipoFluxo === 'avaria' && Array.isArray(s.irregularidades.itens)) {
+      partes.push(s.irregularidades.itens.length + ' avaria(s)');
+    } else if (s.irregularidades.tipoFluxo === 'falta' && Array.isArray(s.irregularidades.itens)) {
+      partes.push(s.irregularidades.itens.length + ' falta(s)');
+    } else {
+      var nA = (s.irregularidades.avaria || []).length;
+      var nF = (s.irregularidades.falta || []).length;
+      if (nA) partes.push(nA + ' avaria(s)');
+      if (nF) partes.push(nF + ' falta(s)');
+    }
+  }
+  if (Array.isArray(s.rupturas) && s.rupturas.length) partes.push(s.rupturas.length + ' ruptura(s)');
+  return partes.join(' · ') || '—';
+}
+
+function renderPainelSituacao() {
   var agora = new Date();
   var set7 = new Date(agora - 7*24*60*60*1000);
   var ultimos7 = lojaData.filter(function(s){ return new Date(s.data) >= set7; });
   var pendentes = lojaData.filter(function(s){ return s.status === 'Pendente' || s.status === 'Em andamento'; });
   var concluidas = lojaData.filter(function(s){ return s.status === 'Concluído'; });
 
-  var STATUS_MAP = {'Pendente':'badge-pendente','Em andamento':'badge-em-andamento','Concluído':'badge-concluido','Alerta':'badge-alerta','Crítico':'badge-critico'};
+  var STATUS_MAP = {
+    'Pendente':'badge-pendente',
+    'Em andamento':'badge-em-andamento',
+    'Concluído':'badge-concluido',
+    'Alerta':'badge-alerta',
+    'Crítico':'badge-critico'
+  };
 
   var html = '<div class="painel-stats">' +
     '<div class="stat-box blue"><div class="stat-value">' + ultimos7.length + '</div><div class="stat-label">Últimos 7 dias</div></div>' +
@@ -607,41 +587,34 @@ function renderPainelSituacao(loja) {
     '<div class="stat-box green"><div class="stat-value">' + concluidas.length + '</div><div class="stat-label">Concluídas</div></div>' +
   '</div>';
 
-  // Recent 5 solicitacoes
-  var recentes = lojaData.slice().sort(function(a,b){ return new Date(b.data)-new Date(a.data); }).slice(0,2);
+  var recentes = lojaData.slice().sort(function(a,b){ return new Date(b.data)-new Date(a.data); }).slice(0,3);
   if (recentes.length) {
     html += '<div class="semana-label">Solicitações recentes</div><div class="sol-list">';
     recentes.forEach(function(s) {
-      var np = s.provadores ? s.provadores.length : 0;
-      var ne = s.embalagens ? s.embalagens.length : 0;
-      var itens = [];
-      if (np) itens.push(np + ' provador(es)');
-      if (ne) itens.push(ne + ' embalagem(ns)');
-      var dt = new Date(s.data).toLocaleDateString('pt-BR');
+      var dt = s.data ? new Date(s.data).toLocaleDateString('pt-BR') : '—';
       var cls = STATUS_MAP[s.status] || 'badge-pendente';
       html += '<div class="sol-item">' +
         '<div class="sol-item-info">' +
-          '<div class="sol-item-data">' + dt + ' · ' + (s.gerente || '') + '</div>' +
-          '<div class="sol-item-itens">' + (itens.join(' · ') || '—') + '</div>' +
+          '<div class="sol-item-data">' + dt + ' · ' + (s.id || '') + ' · ' + (s.gerente || '') + '</div>' +
+          '<div class="sol-item-itens">' + resumoSolicitacao(s) + '</div>' +
         '</div>' +
-        '<span class="badge ' + cls + '">' + s.status + '</span>' +
+        '<span class="badge ' + cls + '">' + (s.status || 'Pendente') + '</span>' +
       '</div>';
     });
     html += '</div>';
   } else {
     html += '<div class="painel-empty">Nenhuma solicitação encontrada para esta loja.</div>';
   }
-
   document.getElementById('painel-content').innerHTML = html;
 }
 
-// ─── CHECK DUPLICATA ───
-function checkDupProv(codigo, nome) {
+// ─── DUPLICIDADE (PROVADORES & EMBALAGENS) ───
+function checkDupProv(codigo) {
   var umMesAtras = new Date(Date.now() - 30*24*60*60*1000);
   for (var i = 0; i < lojaData.length; i++) {
     var s = lojaData[i];
     if (new Date(s.data) < umMesAtras) continue;
-    if (s.provadores) {
+    if (Array.isArray(s.provadores)) {
       for (var j = 0; j < s.provadores.length; j++) {
         if (String(s.provadores[j].codigo) === String(codigo)) return true;
       }
@@ -655,7 +628,7 @@ function checkDupEmb(item) {
   for (var i = 0; i < lojaData.length; i++) {
     var s = lojaData[i];
     if (new Date(s.data) < umMesAtras) continue;
-    if (s.embalagens) {
+    if (Array.isArray(s.embalagens)) {
       for (var j = 0; j < s.embalagens.length; j++) {
         if (s.embalagens[j].item === item) return true;
       }
@@ -664,25 +637,22 @@ function checkDupEmb(item) {
   return false;
 }
 
-// ─── ADD COM VERIFICAÇÃO ───
 function tryAddProv() {
   var code = document.getElementById('prov-sku').value.trim();
-  var qtd = parseInt(document.getElementById('prov-qtd').value) || 1;
-  if (!code) { alert('Digite o código do produto.'); return; }
+  var qtd = parseInt(document.getElementById('prov-qtd').value, 10) || 1;
+  if (!code) { showInlineAlert('prov', 'Digite o código do produto.'); return; }
   var nome = SKU_MAP[code] || 'Produto não cadastrado';
 
-  // Check duplicate in CURRENT list
-  var dupAtual = provItems.find(function(p){ return String(p.codigo) === String(code); });
-  if (dupAtual) {
-    showInlineAlert('prov', '⚠️ Atenção: o produto "' + nome + '" (SKU ' + code + ') já está nesta solicitação. Verifique antes de adicionar novamente.');
+  if (provItems.some(function(p){ return String(p.codigo) === String(code); })) {
+    showInlineAlert('prov', '⚠️ O produto "' + nome + '" (SKU ' + code + ') já está na lista.');
     return;
   }
-
-  if (document.getElementById('f-loja').value && checkDupProv(code, nome)) {
+  if (document.getElementById('f-loja').value && checkDupProv(code)) {
     dupPendingType = 'prov';
     dupPendingData = { codigo: code, nome: nome, qtd: qtd };
-    document.getElementById('modal-dup-msg').textContent = 'O produto "' + nome + '" (SKU ' + code + ') já foi solicitado no último mês para esta loja. Tem certeza que deseja adicionar novamente?';
+    document.getElementById('modal-dup-msg').textContent = 'O produto "' + nome + '" (SKU ' + code + ') já foi solicitado no último mês para esta loja. Deseja adicionar novamente?';
     document.getElementById('modal-dup-just').value = '';
+    document.getElementById('modal-dup-just').style.borderColor = '';
     document.getElementById('modal-dup').classList.add('open');
   } else {
     doAddProv(code, nome, qtd, '');
@@ -691,21 +661,19 @@ function tryAddProv() {
 
 function tryAddEmb() {
   var item = document.getElementById('emb-item').value;
-  var qtd = parseInt(document.getElementById('emb-qtd').value) || 1;
-  if (!item) { alert('Selecione um material.'); return; }
+  var qtd = parseInt(document.getElementById('emb-qtd').value, 10) || 1;
+  if (!item) { showInlineAlert('emb', 'Selecione um material.'); return; }
 
-  // Check duplicate in CURRENT list
-  var dupAtual = embItems.find(function(e){ return e.item === item; });
-  if (dupAtual) {
-    showInlineAlert('emb', '⚠️ Atenção: "' + item + '" já está nesta solicitação. Verifique antes de adicionar novamente.');
+  if (embItems.some(function(e){ return e.item === item; })) {
+    showInlineAlert('emb', '⚠️ "' + item + '" já está na lista.');
     return;
   }
-
   if (document.getElementById('f-loja').value && checkDupEmb(item)) {
     dupPendingType = 'emb';
     dupPendingData = { item: item, qtd: qtd };
-    document.getElementById('modal-dup-msg').textContent = '"' + item + '" já foi solicitado no último mês para esta loja. Tem certeza que deseja adicionar novamente?';
+    document.getElementById('modal-dup-msg').textContent = '"' + item + '" já foi solicitado no último mês para esta loja. Deseja adicionar novamente?';
     document.getElementById('modal-dup-just').value = '';
+    document.getElementById('modal-dup-just').style.borderColor = '';
     document.getElementById('modal-dup').classList.add('open');
   } else {
     doAddEmb(item, qtd, '');
@@ -713,14 +681,12 @@ function tryAddEmb() {
 }
 
 function confirmDup() {
-  var just = document.getElementById('modal-dup-just').value.trim();
-  if (!just) { document.getElementById('modal-dup-just').style.borderColor = 'var(--red)'; return; }
+  var justEl = document.getElementById('modal-dup-just');
+  var just = justEl.value.trim();
+  if (!just) { justEl.style.borderColor = 'var(--red)'; return; }
   document.getElementById('modal-dup').classList.remove('open');
-  if (dupPendingType === 'prov') {
-    doAddProv(dupPendingData.codigo, dupPendingData.nome, dupPendingData.qtd, just);
-  } else if (dupPendingType === 'emb') {
-    doAddEmb(dupPendingData.item, dupPendingData.qtd, just);
-  }
+  if (dupPendingType === 'prov') doAddProv(dupPendingData.codigo, dupPendingData.nome, dupPendingData.qtd, just);
+  if (dupPendingType === 'emb') doAddEmb(dupPendingData.item, dupPendingData.qtd, just);
   dupPendingType = null; dupPendingData = null;
 }
 
@@ -744,97 +710,184 @@ function doAddEmb(item, qtd, justificativa) {
   renderEmb();
 }
 
-// ─── PREVIEW SKU ───
-
-function showInlineAlert(type, msg) {
-  var id = 'alert-' + type;
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(function(){ el.classList.remove('show'); }, 4000);
-}
-
-function previewProv() {
-  var code = document.getElementById('prov-sku').value.trim();
-  var hint = document.getElementById('prov-hint');
-  if (!code) { hint.className = 'sku-hint'; return; }
-  var nome = SKU_MAP[code];
-  if (nome) { hint.textContent = '✓ ' + nome; hint.className = 'sku-hint show'; }
-  else { hint.textContent = 'Código não encontrado no catálogo'; hint.className = 'sku-hint show error'; }
-}
-
-// ─── RENDER LISTS ───
-function removeProv(i) { provItems.splice(i,1); renderProv(); }
+function removeProv(i) { provItems.splice(i, 1); renderProv(); }
 function renderProv() {
   var el = document.getElementById('prov-list');
   if (!provItems.length) { el.innerHTML = '<div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum produto adicionado ainda.</div>'; return; }
-  el.innerHTML = provItems.map(function(p,i){
+  el.innerHTML = provItems.map(function(p, i){
     return '<div class="item-row">' +
       '<div><div class="item-name">' + p.nome + '</div>' +
       '<div class="item-sub">SKU ' + p.codigo + (p.justificativa ? ' · ✏️ ' + p.justificativa : '') + '</div></div>' +
-      '<input type="number" min="1" value="' + p.qtd + '" onchange="provItems[' + i + '].qtd=parseInt(this.value)||1" style="width:72px">' +
-      '<button class="rm" onclick="removeProv(' + i + ')">×</button>' +
+      '<input type="number" min="1" value="' + p.qtd + '" onchange="provItems[' + i + '].qtd=parseInt(this.value,10)||1">' +
+      '<button type="button" class="rm" onclick="removeProv(' + i + ')">×</button>' +
     '</div>';
   }).join('');
 }
 
-function removeEmb(i) { embItems.splice(i,1); renderEmb(); }
+function removeEmb(i) { embItems.splice(i, 1); renderEmb(); }
 function renderEmb() {
   var el = document.getElementById('emb-list');
   if (!embItems.length) { el.innerHTML = '<div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum material adicionado ainda.</div>'; return; }
-  el.innerHTML = embItems.map(function(e,i){
+  el.innerHTML = embItems.map(function(e, i){
     return '<div class="item-row">' +
       '<div><div class="item-name">' + e.item + '</div>' +
       (e.justificativa ? '<div class="item-sub">✏️ ' + e.justificativa + '</div>' : '') + '</div>' +
-      '<input type="number" min="1" value="' + e.qtd + '" onchange="embItems[' + i + '].qtd=parseInt(this.value)||1" style="width:72px">' +
-      '<button class="rm" onclick="removeEmb(' + i + ')">×</button>' +
+      '<input type="number" min="1" value="' + e.qtd + '" onchange="embItems[' + i + '].qtd=parseInt(this.value,10)||1">' +
+      '<button type="button" class="rm" onclick="removeEmb(' + i + ')">×</button>' +
+    '</div>';
+  }).join('');
+}
+
+// ─── AVARIAS ───
+function addAvaria() {
+  var code = document.getElementById('avaria-sku').value.trim();
+  var tipo = document.getElementById('avaria-tipo').value;
+  var caixa = document.getElementById('avaria-caixa').value.trim();
+  var qtd = parseInt(document.getElementById('avaria-qtd').value, 10) || 1;
+  if (!code || !tipo) { showInlineAlert('avaria', 'Preencha o código do produto e o tipo de avaria.'); return; }
+  var nome = SKU_MAP[code] || 'Produto não cadastrado';
+  avariaItems.push({ codigo: code, nome: nome, tipo: tipo, caixa: caixa, qtd: qtd });
+  document.getElementById('avaria-sku').value = '';
+  document.getElementById('avaria-tipo').value = '';
+  document.getElementById('avaria-caixa').value = '';
+  document.getElementById('avaria-qtd').value = '1';
+  document.getElementById('avaria-hint').className = 'sku-hint';
+  renderAvaria();
+}
+
+function removeAvaria(i) { avariaItems.splice(i, 1); renderAvaria(); }
+function renderAvaria() {
+  var el = document.getElementById('avaria-list');
+  if (!avariaItems.length) { el.innerHTML = '<div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum item avariado adicionado ainda.</div>'; return; }
+  el.innerHTML = avariaItems.map(function(p, i){
+    return '<div class="item-row">' +
+      '<div><div class="item-name">' + p.nome + '</div>' +
+      '<div class="item-sub">SKU ' + p.codigo + ' · ' + p.tipo + (p.caixa ? ' · Cx ' + p.caixa : '') + '</div></div>' +
+      '<input type="number" min="1" value="' + p.qtd + '" onchange="avariaItems[' + i + '].qtd=parseInt(this.value,10)||1">' +
+      '<button type="button" class="rm" onclick="removeAvaria(' + i + ')">×</button>' +
+    '</div>';
+  }).join('');
+}
+
+// ─── FALTAS ───
+function addFalta() {
+  var code = document.getElementById('falta-sku').value.trim();
+  var qtd = parseInt(document.getElementById('falta-qtd').value, 10) || 1;
+  if (!code) { showInlineAlert('falta', 'Digite o código do produto.'); return; }
+  var nome = SKU_MAP[code] || 'Produto não cadastrado';
+  faltaItems.push({ codigo: code, nome: nome, qtd: qtd });
+  document.getElementById('falta-sku').value = '';
+  document.getElementById('falta-qtd').value = '1';
+  document.getElementById('falta-hint').className = 'sku-hint';
+  renderFalta();
+}
+
+function removeFalta(i) { faltaItems.splice(i, 1); renderFalta(); }
+function renderFalta() {
+  var el = document.getElementById('falta-list');
+  if (!faltaItems.length) { el.innerHTML = '<div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhum item faltante adicionado ainda.</div>'; return; }
+  el.innerHTML = faltaItems.map(function(p, i){
+    return '<div class="item-row">' +
+      '<div><div class="item-name">' + p.nome + '</div>' +
+      '<div class="item-sub">SKU ' + p.codigo + '</div></div>' +
+      '<input type="number" min="1" value="' + p.qtd + '" onchange="faltaItems[' + i + '].qtd=parseInt(this.value,10)||1">' +
+      '<button type="button" class="rm" onclick="removeFalta(' + i + ')">×</button>' +
+    '</div>';
+  }).join('');
+}
+
+// ─── RUPTURAS ───
+function addRuptura() {
+  var sku = document.getElementById('ruptura-sku').value.trim();
+  var obs = document.getElementById('ruptura-obs').value.trim();
+  if (!sku) { showInlineAlert('ruptura', 'Digite o código SKU do produto em ruptura.'); return; }
+  if (rupturaItems.some(function(r){ return String(r.sku) === String(sku); })) {
+    showInlineAlert('ruptura', '⚠️ O SKU ' + sku + ' já foi adicionado nesta ruptura.');
+    return;
+  }
+  var descricao = SKU_MAP[sku] || 'Produto não cadastrado';
+  rupturaItems.push({ sku: sku, descricao: descricao, obs: obs });
+  document.getElementById('ruptura-sku').value = '';
+  document.getElementById('ruptura-obs').value = '';
+  document.getElementById('ruptura-hint').className = 'sku-hint';
+  renderRuptura();
+}
+
+function removeRuptura(i) { rupturaItems.splice(i, 1); renderRuptura(); }
+function renderRuptura() {
+  var el = document.getElementById('ruptura-list');
+  if (!rupturaItems.length) { el.innerHTML = '<div style="font-size:12px;color:var(--hint);padding:4px 0">Nenhuma ruptura adicionada ainda.</div>'; return; }
+  el.innerHTML = rupturaItems.map(function(r, i){
+    return '<div class="item-row no-qty">' +
+      '<div><div class="item-name">' + r.descricao + '</div>' +
+      '<div class="item-sub">SKU ' + r.sku + (r.obs ? ' · ' + r.obs : '') + '</div></div>' +
+      '<button type="button" class="rm" onclick="removeRuptura(' + i + ')">×</button>' +
     '</div>';
   }).join('');
 }
 
 // ─── SUBMIT ───
-var _submitting = false;
-
 async function submitForm() {
   if (_submitting) return;
   var loja = document.getElementById('f-loja').value;
   var gerente = document.getElementById('f-gerente').value.trim();
   var obs = document.getElementById('f-obs').value.trim();
-  if (!loja || !gerente) { alert('Preencha a loja e o seu nome.'); return; }
-  var totalIrreg = irregItems.falta.length + irregItems.avaria.length + irregItems.defeito.length;
-  if (!provItems.length && !embItems.length && !totalIrreg) { alert('Adicione ao menos um item em qualquer seção.'); return; }
+  if (!loja || !gerente) { alert('Preencha a loja e o nome da gerente.'); return; }
+
+  var payload = {
+    tipo: fluxoAtual,
+    loja: loja,
+    gerente: gerente,
+    obs: obs,
+    data: new Date().toISOString(),
+    status: 'Pendente'
+  };
+
+  if (fluxoAtual === 'provador') {
+    if (!provItems.length && !embItems.length) {
+      alert('Adicione ao menos um provador ou embalagem.');
+      return;
+    }
+    payload.provadores = JSON.parse(JSON.stringify(provItems));
+    payload.embalagens = JSON.parse(JSON.stringify(embItems));
+  } else if (fluxoAtual === 'avaria') {
+    var nfAv = document.getElementById('avaria-nf').value.trim();
+    if (!nfAv) { alert('Informe o Nº da Nota Fiscal.'); return; }
+    if (!avariaItems.length) { alert('Adicione ao menos um item avariado.'); return; }
+    payload.nf = nfAv;
+    payload.telefone = document.getElementById('avaria-tel').value.trim();
+    payload.responsavel_recebimento = document.getElementById('avaria-resp').value.trim() || gerente;
+    payload.itens = JSON.parse(JSON.stringify(avariaItems));
+    payload.anexos = [];
+  } else if (fluxoAtual === 'falta') {
+    var nfFl = document.getElementById('falta-nf').value.trim();
+    if (!nfFl) { alert('Informe o Nº da Nota Fiscal.'); return; }
+    if (!faltaItems.length) { alert('Adicione ao menos um item faltante.'); return; }
+    payload.nf = nfFl;
+    payload.telefone = document.getElementById('falta-tel').value.trim();
+    payload.responsavel_recebimento = document.getElementById('falta-resp').value.trim() || gerente;
+    payload.itens = JSON.parse(JSON.stringify(faltaItems));
+    payload.anexos = [];
+  } else if (fluxoAtual === 'ruptura') {
+    if (!rupturaItems.length) { alert('Adicione ao menos um produto em ruptura.'); return; }
+    payload.rupturas = JSON.parse(JSON.stringify(rupturaItems));
+  }
 
   _submitting = true;
   var btn = document.getElementById('btn-submit');
   btn.disabled = true;
   btn.innerHTML = '<span class="btn-spinner"></span> Enviando...';
 
-  var solicitacao = {
-    id: 'SOL-' + Date.now(),
-    loja: loja, gerente: gerente, obs: obs,
-    provadores: JSON.parse(JSON.stringify(provItems)),
-    irregularidades: {
-      nf: document.getElementById('irreg-nf').value.trim(),
-      telefone: document.getElementById('irreg-tel').value.trim(),
-      falta: JSON.parse(JSON.stringify(irregItems.falta)),
-      avaria: JSON.parse(JSON.stringify(irregItems.avaria)),
-      defeito: JSON.parse(JSON.stringify(irregItems.defeito))
-    },
-    embalagens: JSON.parse(JSON.stringify(embItems)),
-    data: new Date().toISOString(),
-    status: 'Pendente'
-  };
-
   try {
     var resp = await fetch(SCRIPT_URL, {
       method: 'POST',
-      body: JSON.stringify({ action: 'WRITE', data: solicitacao })
+      body: JSON.stringify({ action: 'WRITE', data: payload })
     });
     await resp.json();
     document.getElementById('form-area').style.display = 'none';
     document.getElementById('success-area').style.display = 'block';
   } catch(e) {
+    _submitting = false;
     btn.disabled = false;
     btn.innerHTML = '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Enviar solicitação';
     alert('Erro ao enviar: ' + e.message);
@@ -843,13 +896,13 @@ async function submitForm() {
 
 function novaForm() {
   _submitting = false;
-  provItems = []; embItems = []; lojaData = [];
-  irregItems = { falta:[], avaria:[], defeito:[] };
-  ['falta','avaria','defeito'].forEach(function(t){ renderIrregList(t); });
-  var its = document.getElementById('irreg-tipo-select'); if(its) its.value='';
-  document.querySelectorAll('.irreg-section').forEach(function(s){ s.classList.remove('active'); });
-  renderProv(); renderEmb();
-  ['f-loja','f-gerente','f-obs'].forEach(function(id){ document.getElementById(id).value = ''; });
+  provItems = []; embItems = []; avariaItems = []; faltaItems = []; rupturaItems = []; lojaData = [];
+  renderProv(); renderEmb(); renderAvaria(); renderFalta(); renderRuptura();
+  ['f-loja','f-gerente','f-obs','avaria-nf','avaria-tel','avaria-resp','falta-nf','falta-tel','falta-resp'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  setFluxo('provador');
   document.getElementById('painel-situacao').classList.remove('show');
   document.getElementById('form-area').style.display = 'block';
   document.getElementById('success-area').style.display = 'none';
