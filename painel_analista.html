@@ -711,7 +711,7 @@ function renderTable() {
       '<td>' + (tags || '—') + '</td>' +
       '<td style="color:var(--muted);font-size:12px;font-family:var(--mono)">' + (s.data ? new Date(s.data).toLocaleDateString('pt-BR') : '—') + '</td>' +
       '<td><span class="badge ' + (STATUS_MAP[s.status]||'badge-pendente') + '">' + (s.status||'Pendente') + '</span></td>' +
-      '<td style="display:flex;gap:6px"><button class="btn btn-sm btn-primary" onclick="openDetail('' + sid + '')">Ver / Editar</button><button class="btn btn-delete btn-sm" onclick="deleteItem('' + sid + '')">🗑</button></td>' +
+      '<td style="display:flex;gap:6px"><button class="btn btn-sm btn-primary" onclick="openDetail(\'' + sid + '\')">Ver / Editar</button><button class="btn btn-delete btn-sm" onclick="deleteItem(\'' + sid + '\')">🗑</button></td>' +
     '</tr>';
   }).join('');
 }
